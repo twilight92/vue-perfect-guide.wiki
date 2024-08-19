@@ -589,7 +589,7 @@ const app = Vue.createApp({
       console.log('재실행됨');
       if (this.name === '') {
         return '';
-      }
+      }b
       
       return this.name + ' ' + '가가';
     }
@@ -606,3 +606,201 @@ const app = Vue.createApp({
 
 app.mount('#app');
 ```
+<br>
+
+## 감시자(Watcher)
+감시자란 의존성 중 하나가 변경될 때 Vue에 실행하도록 지시할 수 있는 함수<br>
+데이터 프로퍼티나 연산 프로퍼티에서 사용한 이름을 감시자 메서드에 이름으로 사용하면<br>
+프로퍼티에 있는 이름이 변경될 때마다 감시자 메서드가 Vue에 의해 자동으로 실행<br>
+(이 경우 name이 변경될 때마다 감시자 메서드는 재실행)
+```html
+<section id="app">
+  <p>Result: {{ fullname }}</p>
+  <input type="text" v-model="name">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+      fullname: ''
+    }
+  },
+  watch: {
+    name(value) {
+      /* 
+        감시자 함수는 watch 프로퍼티의 마지막 값을 인수로 가져온다(value)
+        this.fullname = this.name + ' ' + '가가';
+
+        원한다면 두 가지 인수를 받을 수 있는데 새 값과 오래된 값이다.
+      */
+      if (value === '') {
+        this.fullname = '';
+      } else {
+        this.fullname = value + ' ' + '가가';
+      }
+    }
+  },
+  methods: {
+
+  }
+});
+
+app.mount('#app');
+```
+
+<br>
+문제는 연산 프로퍼티가 하나 이상의 의존성을 사용할 때이다.<br>
+대안인 연산 프로퍼티와 비교하면 코드가 많아진다.<br>
+```html
+<section id="app">
+  <p>Result: {{ fullname }}</p>
+  <input type="text" v-model="name">
+  <input type="text" v-model="lastName">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+      fullname: '',
+      lastName: '',
+    }
+  },
+  watch: {
+    name(value) {
+      if (value === '') {
+        this.fullname = '';
+      } else {
+        this.fullname = value + ' ' + this.lastName;
+      }
+    },
+    lastName(value) {
+      if (value === '') {
+        this.fullname = '';
+      } else {
+        this.fullname = this.name + ' ' + value;
+      }
+    }
+  }
+});
+
+app.mount('#app');
+```
+<br>
+
+위의 코드를 연산 프로퍼티를 이용하면 더 적은 코드로 원하는 동작을 얻을 수 있다.
+```html
+<section id="app">
+  <p>Result: {{ fullname }}</p>
+  <input type="text" v-model="name">
+  <input type="text" v-model="lastName">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+      lastName: '',
+    }
+  },
+  computed: {
+    fullname() {
+      if (this.name === '' || this.lastName === '') {
+        return '';
+      }
+      return this.name + ' ' + this.lastName;
+    }
+  }
+});
+
+app.mount('#app');
+```
+<br>
+
+**감시자를 사용할 수 있지만 더 나쁘다면 감시자는 왜 있을까?**<br>
+이건 감시자의 주요 용도가 아니기 때문<br><br>
+아래와 같은 종류의 작업에 감시자를 유용하게 사용할 수 있다.<br>
+카운터가 50을 초과하면 재설정하는 경우<br>
+데이터 프로퍼티를 업데이트하지만 항상 업데이트해선 안되는 로직<br>
+```html
+<section id="app">
+    <button v-on:click="add(10)">Add</button>
+    <p>Result: {{ counter }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+      return {
+          counter: 0, 
+      }
+  },
+  watch: {
+    counter(value) {
+      if (value > 50) {
+        this.counter = 0;
+      }
+    }
+  },
+  methods: {
+      add(num) {
+          this.counter = this.counter + num;
+      }
+  }
+});
+
+app.mount('#app');
+```
+<br>
+
+다른 예로 특정 데이터가 변경되면 보내는 HTTP 요청이나<br>
+특정 값이 변경되면 성정하는 타이머
+```js
+const app = Vue.createApp({
+  data() {
+      return {
+          counter: 0, 
+      }
+  },
+  watch: {
+    counter(value) {
+      if (value > 50) {
+        const that = this;
+        setTimeout(function () {
+          /*
+            여기 this는 외부 this와 같은 것을 참조하지 않기 때문에
+            this를 다른 상수 that에 저장하고 사용
+            this.counter = 0;
+          */
+          that.counter = 0;
+        }, 2000);
+      }
+    }
+  },
+  methods: {
+      add(num) {
+          this.counter = this.counter + num;
+      }
+  }
+});
+
+app.mount('#app');
+```
+<br>
+
+메서드, 연산 프로퍼티(Computed), 감시자(Watcher) 중 감시자의 사용 빈도가 가장 낮을 것.<br>
+이벤트 바인딩에는 항상 메서드를 사용하고<br>
+다른 데이터에 의존하는 데이터 출력엔 연산 프로퍼티(Computed) 사용
+<br><br>
+
+## v-bind 및 v-on 축악어
+v-on:속성명 → @속성명<br>
+v-bind:속성명 → :속성명<br>
+※ v-model의 축약어는 없다.<br>
