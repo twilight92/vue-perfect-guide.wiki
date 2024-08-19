@@ -511,3 +511,98 @@ const app = Vue.createApp({
 
 app.mount('#app');
 ```
+<br>
+
+## 데이터 바인딩에 사용되는 메서드 작동 원리
+위 예제에서 name 프로퍼티에 성을 추가하고 싶을 때
+<br>
+### OPTION 1) 메서드 이용(성능면에서 최고의 방법X)
+Vue는 메서드가 하는 일을 알 수 없다.<br>
+이벤트에 바인딩되지 않은 모든 메서드는 화면에 변경이 생길 때마다 Vue에 의해 재실행<br>
+→ **메서드는 동적으로 계산된 값을 출력하기 위한 최선의 해결책이 아니다.**
+```html
+<section id="app">
+  <p>Result: {{ outputFullName() }}</p>
+  <input type="text" v-bind:value="name" v-on:input="setName">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+    }
+  },
+  methods: {
+    outputFullName() {
+      console.log('재실행됨');
+      if (this.name === '') {
+        return '';
+      }
+      
+      return this.name + ' ' + '박';
+    },
+  }
+});
+
+app.mount('#app');
+```
+<br>
+
+### OPTION 2) 연산(computed) 프로퍼티 활용
+연산 프로퍼티가 메서드와 다른 점:<br>
+**의존성 중 하나가 변경된 경우에만 재실행**<br><br>
+기술적으로는 메서드이지만<br>
+메서드가 아니라 데이터 프로퍼티처럼 사용함<br>
+(computed 내 메서드를 outputfullname이 아닌 fullname으로 지정한 이유)<br><br>
+
+메서드처럼 사용하지 않고 호출하지도 않는다.<br>
+→ 호출 괄호 없이 입력하는 것이 중요<br>
+(직접 호출하는게 아니라 가리키기만 하면 Vue가 호출됨)<br><br>
+Vud가 실행되면 기본적으로 fullname 데이터 프로퍼티가 있는지 확인하고<br>
+없다면 computed 프로퍼티에 있는지 확인한다.<br>
+Vue는 연산 프로퍼티의 의존성을 인식한다.(이 경우 name이 의존성.)<br><br>
+연산 프로퍼티 값을 캐시에 저장하고 유일한 의존성인 name 프로퍼티가 변경된 경우에만 재계산하고 재평가<br>
+값을 출력하는 대부분의 경우 메서드보다 연산 프로퍼티를 사용하는 것이 성능 면에서 좋으나<br>
+여전히 메서드가 필요할 때도 있다.<br>
+
+- 뭔가 하나라도 변경될 때마다 계산하거나
+- 이벤트를 가지고 있고 이벤트가 발생하면 특정 메서드가 트리거 되기를 원할 때
+
+```html
+<section id="app">
+  <p>Result: {{ fullname }}</p>
+  <input type="text" v-model="name">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+    }
+  },
+  computed: {
+    fullname() {
+      console.log('재실행됨');
+      if (this.name === '') {
+        return '';
+      }
+      
+      return this.name + ' ' + '가가';
+    }
+  },
+  methods: {
+    setName(event) {
+      this.name = event.target.value
+    },
+    resetInput() {
+      this.name='';
+    }
+  }
+});
+
+app.mount('#app');
+```
