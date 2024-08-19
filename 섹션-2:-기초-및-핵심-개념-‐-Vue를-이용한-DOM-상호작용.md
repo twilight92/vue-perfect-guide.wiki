@@ -440,3 +440,74 @@ const app = Vue.createApp({
 
 app.mount('#app');
 ```
+<br>
+
+## v-once로 콘텐츠 잠그기
+만약 일부 데이터는 변경하고<br>
+초기 상태는 유지하면서 상태를 바꾸지 않는다면 사용할 수 있는 특별한 디렉티브(초기값 고정)<br><br>
+거의 사용할 일은 없으나 가끔 유용하게 쓰일 수 있음
+```html
+<section id="app">
+    <button v-on:click="add(10)">Add</button>
+    <button v-on:click.right="reduce(5)">Reduce</button>
+    <p v-once>Starting Counter: {{ counter }}</p>
+    <p>Result: {{ counter }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            counter: 0, 
+        }
+    },
+    methods: {
+        add(num) {
+            this.counter = this.counter + num;
+        },
+        reduce(num) {
+            this.counter = this.counter - num;
+        },
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+## 데이터 바인딩 + 이벤트 바인딩 = 양방향 바인딩(v-model)
+사용자가 입력한 요소에 값을 설정하고 버튼과 같은 로직으로 재설정 하는 경우<br>
+입력을 그냥 수신하는 것이 아니라 저장된 값을 value 프로퍼티에 바인딩해서 입력 요소에 전달하는 패턴<br><br>
+→ Vue에서 축약어 제공(v-model)<br>
+: v-model은 v-bind:value v-on:input의 축약어이다.
+```html
+<!-- 
+<section id="app">
+  <p>Result: {{ name }}</p>
+  <input type="text" v-bind:value="name" v-on:input="setName">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+ -->
+ 
+<section id="app">
+  <p>Result: {{ name }}</p>
+  <input type="text" v-model="name">
+  <button v-on:click="resetInput">Reset Input</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      name: '',
+    }
+  },
+  methods: {
+    resetInput() {
+      this.name='';
+    }
+  }
+});
+
+app.mount('#app');
+```
