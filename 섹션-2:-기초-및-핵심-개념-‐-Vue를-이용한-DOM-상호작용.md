@@ -612,7 +612,8 @@ app.mount('#app');
 감시자란 의존성 중 하나가 변경될 때 Vue에 실행하도록 지시할 수 있는 함수<br>
 데이터 프로퍼티나 연산 프로퍼티에서 사용한 이름을 감시자 메서드에 이름으로 사용하면<br>
 프로퍼티에 있는 이름이 변경될 때마다 감시자 메서드가 Vue에 의해 자동으로 실행<br>
-(이 경우 name이 변경될 때마다 감시자 메서드는 재실행)
+(이 경우 name이 변경될 때마다 감시자 메서드는 재실행)<br><br>
+watch는 Vue 인스턴스의 특정 프로퍼티가 변경될때 지정한 콜백함수가 실행되는 기능
 ```html
 <section id="app">
   <p>Result: {{ fullname }}</p>
@@ -804,3 +805,8 @@ app.mount('#app');
 v-on:속성명 → @속성명<br>
 v-bind:속성명 → :속성명<br>
 ※ v-model의 축약어는 없다.<br>
+<br><br>
+
+## 참고) computed와 watch의 차이
+https://blog.jeongwoo.in/vue-js-watch%EC%99%80-computed-%EC%9D%98-%EC%B0%A8%EC%9D%B4%EC%99%80-%EC%82%AC%EC%9A%A9%EB%B2%95-e2edce37ec34<br>
+만약 computed로 구현가능한 것이라면 watch가 아니라 computed로 구현하는것이 대게의 경우 옳다.
