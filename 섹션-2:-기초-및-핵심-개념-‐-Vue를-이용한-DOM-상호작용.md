@@ -150,3 +150,293 @@ const app = Vue.createApp({
 
 app.mount('#app');
 ```
+<br>
+<br>
+
+# 이벤트
+## 이벤트 바인딩 이해하기
+```html
+<section id="app">
+    <button v-on:click="counter++">Add</button>
+    <button v-on:click="counter = counter - 1">Reduce</button>
+    <!--
+        이벤트 리스너는 둘 이상 있어도 된다.
+        <button v-on:click="counter = counter - 1" v-on:keyup="">Reduce</button>
+    -->
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            counter: 0, 
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+## HTML 로직 JavaScript로 이동<br>
+위 방법은 HTML 코드에서 counter를 업데이트함<br>
+Vue의 제어 부분이지만 HTML 코드에 속하고<br>
+HTML 코드는 출력에 집중해야하므로 너무 많은 로직을 넣으면 안좋다.<br><br>
+그럼 이 로직을 어떻게 JavaSciprt 코드에 넣을까?<br>
+```html
+<section id="app">
+    <button v-on:click="add">Add</button>
+    <button v-on:click="reduce">Reduce</button>
+    <!--
+        reduce() 명시적으로 호출하거나 reduce 포인트로 가리키는 방법 모두 가능
+        <button v-on:click="reduce()">Reduce</button>
+    -->
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            counter: 0, 
+        }
+    },
+    methods: {
+        add() {
+            this.counter = this.counter + 1;
+        },
+        reduce() {
+            this.counter = this.counter - 1;
+            // this.counter--;
+        },
+    }
+});
+
+app.mount('#app');
+```
+중요한 변화는 로직이 javascript로 아웃소싱된다는 점.<br>
+HTML 코드가 간결해지니 이게 더 좋은 방법이다.<br>
+<br>
+
+## 이벤트 인수 활용하기
+매개변수를 설정하고 그 값으로 메서드를 호출하도록 Vue에게 알림<br><br>
+
+함수를 실행하는 방법 2가지
+- 함수이름 - 포인터로 가리킴
+- 함수이름() - 함수 호출
+
+호출할 경우 개발자가 메서드의 매게변수에 전달할 값에 대한 모든 권한을 가지게 된다.
+```html
+<section id="app">
+    <button v-on:click="add(10)">Add</button>
+    <button v-on:click="reduce(5)">Reduce</button>
+    <!--
+        reduce()를 호출하거나 reduce 가리키는 방법 모두 가능
+        <button v-on:click="reduce()">Reduce</button>
+    -->
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            counter: 0, 
+        }
+    },
+    methods: {
+        add(num) {
+            this.counter = this.counter + num;
+        },
+        reduce(num) {
+            this.counter = this.counter - num;
+            // this.counter--;
+        },
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+## 네이티브 이벤트 객체 사용하기
+이벤트가 발생할 때 실행될 함수를 가리키면<br>
+그 함수가 자동으로 인수를 하나 얻게됨<br>
+그 인수는 발생한 이벤트를 설명하는 객체<br>
+### OPTION 1
+```html
+<section id="app">
+    <input type="text" v-on:input="setName">
+    <p>Your Name: {{ name }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            name: '', 
+        }
+    },
+    methods: {
+        setName(event) {
+            this.name = event.target.value;
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+### OPTION 2
+기본 이벤트 객체를 첫 번째 인수로 받을 수 없거나 가리키지 못할 경우
+```html
+<section id="app">
+    <input type="text" v-on:input="setName($event, '박')">
+    <p>Your Name: {{ name }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            name: '', 
+        }
+    },
+    methods: {
+        setName(lastName) {
+        /*
+            setName(event, lastName) {
+            원한다면 첫번째 인수로 전달
+        */
+            this.name = event.target.value + ' ' + lastName;
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+## 이벤트 수식어 알아보기
+브라우저 기본값 방지<br>
+예제에서는 form 새로고침 방지<br>
+
+### OPTION 1(순수 자바스크립트 사용)
+```html
+<section id="app">
+    <form v-on:submit="submitForm">
+        <input type="text">
+        <button>Sign Up</button>
+    </form>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            name: '', 
+        }
+    },
+    methods: {
+        submitForm(event) {
+            event.preventDefault();
+            alert('Submotted!')
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+### OPTION 2(이벤트 수식어 사용)
+https://ko.vuejs.org/guide/essentials/event-handling#event-modifiers<br>
+내장된 수식어를 사용하면<br>
+수신하는 이벤트에 연결해서 이벤트 동작을 바꿀 수 있다.
+<br>
+
+**예제 1) 기본 이벤트 방지**
+```html
+<section id="app">
+    <form v-on:submit.prevent="submitForm">
+        <input type="text">
+        <button>Sign Up</button>
+    </form>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            name: '', 
+        }
+    },
+    methods: {
+        submitForm(event) {
+            alert('Submotted!')
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+**예제 2) 마우스 우클릭 적용**<br>
+left (기본), middle, right
+```html
+<section id="app">
+    <button v-on:click.right="reduct(5)">Sign Up</button>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            counter: 0, 
+        }
+    },
+    methods: {
+        reduce(num) {
+            this.counter = this.counter - num;   
+        }
+    }
+});
+
+app.mount('#app');
+```
+<br>
+
+**예제 3) 특정한 키를 눌렀다가 뗄 때만 이벤트에 반응**<br>
+enter, ctrl, shift, page-down 등
+```html
+<section id="app">
+    <form v-on:submit.prevent="submitForm">
+        <input
+            type="text"
+            v-on:input="setName('박')"
+            v-on:keyup.enter="confirmInput"
+        />
+    </form>
+    <p>Your Name: {{ confirmedName }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+    data() {
+        return {
+            name: '',
+            confirmedName: '', 
+        }
+    },
+    methods: {
+        confirmInput() {
+            this.confirmedName = this.name;
+        },
+        setName(event, lastName) {
+            this.name = event.target + ' ' + lastName
+        }
+    }
+});
+
+app.mount('#app');
+```
