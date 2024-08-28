@@ -6,7 +6,7 @@ Proxy 객체를 사용하면 한 객체에 대한 기본 작업을 가로채고 
 Proxy 객체를 사용하면 원래 Object 대신 사용할 수 있는 객체를 만들지만,<br>
 이 객체의 속성 가져오기, 설정 및 정의와 같은 기본 객체 작업을 재정의할 수 있다.<br><br>
 
-### 예제
+### 예제1 - 기본
 ```js
 const data = {
   message: "Hello!",
@@ -33,8 +33,46 @@ proxy.message = "Hello!!!!!";
     - 정의된 setter 함수는 proxy에 새로운 프로퍼티가 설정될 때마다 트리거된다.<br>이를 통해 새 값이 설정된 프로퍼티가 무엇이며<br>설정된 새 값은 무엇이고 래핑된 원본 객체가 무엇인지 알 수 있다.
 <br>
 
-### 출력 결과
+### 출력 결과 1
 ![image](https://github.com/user-attachments/assets/f1a1b79d-9f9e-46b1-bd4e-1e3b9656e1a1)<br>
 - 첫 번째 target은 래핑된 객체
 - 두 번째 key는 message → 방금 새로운 값을 설정한 프로퍼티
 - 세 번째 value는 설정한 값 Hello!!!!!
+<br><br>
+
+
+### 예제2 - 자체적인 반응형 시스템 구축
+```js
+const data = {
+  message: "Hello!",
+  longMessage: "Hello! World!",
+};
+
+const handler = {
+  set(target, key, value) {
+    // longMessage는 message가 변경되면 바뀌어야 함
+    if (key === "message") {
+      target.longMessage = value + "덧붙이는 말";
+    }
+
+    target.message = value;
+  },
+};
+
+const proxy = new Proxy(data, handler);
+
+proxy.message = "Hello!!!!!";
+
+console.log(proxy.longMessage);
+```
+<br>
+
+### 출력 결과 2
+![image](https://github.com/user-attachments/assets/18b3c7fa-bfa0-4ebe-9ff0-d1638c0bf347)<br>
+- message 설정으로 longMessage가 업데이트 되었다.
+- message 프로퍼티 하나를 추적할 때 다른 프로퍼티도 message의 변경 사항에 따라 업데이트 되는 것
+
+↑ 바로 이런 작업을 Vue가 내부적으로 하는 것(Vue의 작동 원리)
+
+- 모든 data 프로퍼티를 추적하고
+- 프로퍼티에 변경 사항이 발생하면 해당 프로퍼티가 사용된 부분을 업데이트
