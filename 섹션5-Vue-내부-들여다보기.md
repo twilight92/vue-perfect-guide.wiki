@@ -86,3 +86,74 @@ console.log(proxy.longMessage);
   - 하나의 앱으로 HTML의 여러 부분을 제어하는 것도 안된다.
 - 템플릿을 추가하는 다른 방법
   - 앱 구성 객체에 template 옵션 사용하기
+<br>
+
+# 🌟 Ref 활용하기
+input 요소로부터 값을 가지고 오는 여러 방법
+
+### 방법1
+- input 이벤트를 수신해서 모든 키 입력에 대해 saveInput 실행
+- currentUserInput 프로퍼티로 저장한 후 해당 프로퍼티를 이용해 입력된 값을 message로 할당
+```html
+<section id="app">
+  <h2>How Vue Works</h2>
+  <input type="text" @input="saveInput" />
+  <button @click="setText">Set Text</button>
+  <p>{{ message }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      currentUserInput: "",
+      message: "Vue is great!",
+    };
+  },
+  methods: {
+    saveInput(event) {
+      this.currentUserInput = event.target.value;
+    },
+    setText() {
+      this.message = this.currentUserInput;
+    },
+  },
+});
+
+app.mount("#app");
+```
+<br>
+
+### 방법2 - v-model
+- v-model을 사용해서 currentUserInput 바인딩
+  - 방법 1의 input 바인딩 삭제 가능
+```html
+<section id="app">
+  <h2>How Vue Works</h2>
+  <input type="text" v-model="currentUserInput"/>
+  <button @click="setText">Set Text</button>
+  <p>{{ message }}</p>
+</section>
+```
+```js
+const app = Vue.createApp({
+  data() {
+    return {
+      currentUserInput: "",
+      message: "Vue is great!",
+    };
+  },
+  methods: {
+    setText() {
+      this.message = this.currentUserInput;
+    },
+  },
+});
+
+app.mount("#app");
+```
+<br>
+
+어떤 방식을 사용하든, 기본적으로 사용자의 모든 키 입력을 출력하는데<br>
+사용자가 입력한 값이 모두 필요할 때도 있지만<br>
+가끔 전부 알 필요가 없을 때도 있다.
