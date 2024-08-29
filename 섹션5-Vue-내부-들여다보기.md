@@ -163,4 +163,6 @@ app.mount("#app");
 (ref 다시듣기)
 
 console.dir()
-![image](https://github.com/user-attachments/assets/45fd7569-f99e-493c-83bc-81dd03508821)
+
+![image](https://github.com/user-attachments/assets/cfe20859-8c77-4686-a2d2-722a73563ff2)
+
