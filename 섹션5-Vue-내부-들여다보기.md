@@ -160,3 +160,7 @@ app.mount("#app");
 
 ## ➡️ ref
 필요할 때만 DOM 요소로부터 값을 가지고 오는 기능
+(ref 다시듣기)
+
+console.dir()
+![image](https://github.com/user-attachments/assets/45fd7569-f99e-493c-83bc-81dd03508821)
