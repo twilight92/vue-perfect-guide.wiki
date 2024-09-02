@@ -184,3 +184,7 @@ const app = Vue.createApp({
 
 ![image](https://github.com/user-attachments/assets/cfe20859-8c77-4686-a2d2-722a73563ff2)
 
+<br>
+
+# Vue가 DOM을 업데이트하는 방법
+성능 최적화 방식으로 업데이트 수행하는 일
