@@ -159,10 +159,28 @@ app.mount("#app");
 가끔 전부 알 필요가 없을 때도 있다. <br><br>
 
 ## ➡️ ref
-필요할 때만 DOM 요소로부터 값을 가지고 오는 기능
-(ref 다시듣기)
+필요할 때만 DOM 요소로부터 값을 가지고 오는 기능<br>
+Vue는 ref를 감지하고 내부에 이를 저장한다.<br>
+- 해당 input 요소에 엑세스하고자 한다는 점을 기억
+- JavaScript 코드에서 엑세스를 갖도록 한다.
+```html
+<section id="app">
+  <input type="text" ref="userText" />
+</section>
+```
+```js
+const app = Vue.createApp({
+  methods: {
+    setText() {
+      // 해당 input 요소의 DOM 객체 가리킴
+      console.dir(this.$refs.userText);
+    },
+  },
+});
 
-console.dir()
+```
+모든 키 입력에 대해서가 아니라<br>
+필요할 때(setText가 실행되었을 때)만 이루어지는 작업이라는 것이 차이
 
 ![image](https://github.com/user-attachments/assets/cfe20859-8c77-4686-a2d2-722a73563ff2)
 
