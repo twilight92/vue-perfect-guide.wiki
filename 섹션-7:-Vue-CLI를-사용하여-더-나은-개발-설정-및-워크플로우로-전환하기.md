@@ -20,6 +20,12 @@ Vue 개발팀이 관리하는 도구로 프로젝트 생성에 도움을 준다.
 - Node.js 설치
   - Vue CLI가 내부적으로 Node.js를 사용하기 때문
   - 같이 설치되는 npm(노드 패키지 매니저) 사용
+- `npm install -g @vue/cli` 명령어를 통한 전역 설치
+- 프로젝트 생성할 장소에 Vue 앱 생성 `vue create 이름`
+- 버전 선택 등 몇 가지 질문에 답변하면 설치 완료<br>
+![image](https://github.com/user-attachments/assets/93bdcfe1-b419-4f21-a763-37c4fa703112)
+- 사전 정의된 스크립트를 실행하는 `npm run server` 실행
+
 
 
  
