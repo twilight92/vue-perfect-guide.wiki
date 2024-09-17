@@ -15,6 +15,7 @@
 [공식 문서](https://cli.vuejs.org/#getting-started)<br>
 필수적이지는 않은 부가적인 도구<br>
 Vue 개발팀이 관리하는 도구로 프로젝트 생성에 도움을 준다.<br>
+<br>
 
 ### 어떻게 사용할까?
 - Node.js 설치
@@ -25,6 +26,13 @@ Vue 개발팀이 관리하는 도구로 프로젝트 생성에 도움을 준다.
 - 버전 선택 등 몇 가지 질문에 답변하면 설치 완료<br>
 ![image](https://github.com/user-attachments/assets/93bdcfe1-b419-4f21-a763-37c4fa703112)
 - 사전 정의된 스크립트를 실행하는 `npm run server`(개발 서버 가동) 실행
+<br>
+
+### VS Code에 "Vetur" 확장 프로그램 추가하기
+- Extensions > vetur(비터)
+  - 꼭 설치해야 하는 확장자<br>IDE가 App.vue 파일을 인식뿐만 아니라 코드 완성과 같은 전반적인 개발에 도움을 준다. 
+  - 설치 전 후 .vue 파일 변화<br>
+![image](https://github.com/user-attachments/assets/fa4c2755-59d6-4b55-b2a8-5e46e083d07e)
 
 
 
