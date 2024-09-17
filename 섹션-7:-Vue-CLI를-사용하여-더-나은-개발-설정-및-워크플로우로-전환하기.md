@@ -33,6 +33,12 @@ Vue 개발팀이 관리하는 도구로 프로젝트 생성에 도움을 준다.
   - 꼭 설치해야 하는 확장자<br>IDE가 App.vue 파일을 인식뿐만 아니라 코드 완성과 같은 전반적인 개발에 도움을 준다. 
   - 설치 전 후 .vue 파일 변화<br>
 ![image](https://github.com/user-attachments/assets/fa4c2755-59d6-4b55-b2a8-5e46e083d07e)
+<br>
+
+## 설정 대안
+Vue 생태계의 발전으로 Vue CLI와 Vetur를 대체할 만한 공식 대안이 생겼다.<br>
+1. Vue CLI를 설치하고 사용하는 대신 `npm init vue`를 사용
+2. Vetur 대신 [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar) 확장 프로그램을 사용
 
 
 
