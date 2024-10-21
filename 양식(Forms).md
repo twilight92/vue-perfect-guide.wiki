@@ -6,4 +6,11 @@
 - input[type="checkbox"]
 - input[type="radio"]
 
-## 특이점
+## v-model로 가리키는 초깃값
+- input[type="text"]<br>→ 빈 문자열 `this.userName = '';`
+- input[type="number"]<br>→ null `this.userAge = null;`
+- select<br>→ value `this.referrer = 'wom';`
+- input[type="checkbox"]
+  - 단수 → 빈 배열 `this.interest = [];` (추가되는 값은 value)
+  - 복수 → 참/거짓 `this.confirm = false;`
+- input[type="radio"]<br>→ `this.how = null;`
