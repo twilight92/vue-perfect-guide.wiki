@@ -158,8 +158,8 @@ const router = createRouter({
   routes: [
     { path: '/teams', component: TeamsList }, // our-domain.com/teams => TeamsList
     { path: '/users', component: UsersList }, // our-domain.com/users => UsersList
-    { path: '/teams/new', component: TeamsMembers },
-    { path: '/teams/:teamId', component: TeamsMembers },
+    { path: '/teams/new', component: TeamMembers },
+    { path: '/teams/:teamId', component: TeamMembers },
   ],
   linkActiveClass: 'active',
   linkExactActiveClass: 'exact-active',
