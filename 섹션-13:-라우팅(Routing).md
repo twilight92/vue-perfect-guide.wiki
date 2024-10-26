@@ -19,6 +19,15 @@ const app = createApp(App);
 app.use(router);
 app.mount('#app');
 ```
+```js
+// App.vue
+<template>
+  <the-navigation @set-page="setActivePage"></the-navigation>
+  <main>
+    <router-view></router-view>
+  </main>
+</template>
+```
 ## history 설정
 history는 라우팅 히스토리 관리 방법이다.<br>
 
@@ -46,4 +55,11 @@ path에 해당하는 경로의 도메인을 방문했을 때 Vue 라우터가 �
 Vue 앱에 라우트의 router 상수가 있음을 알려야 한다.<br>
 app 상수에서 use 메서드를 통해 알린다.<br>
 use는 내장 메서드로 Vue 앱에 서드 파티 패키지와 다른 기능을 연결해 주는 역할을 한다.<br>
-router를 전달하면 Vue 앱이 이 router를 인식하게 된다.<br>
+router를 전달하면 Vue 앱이 이 router를 인식하게 된다.<br><br><br>
+
+## `<router-view></router-view>`
+컴포넌트를 어디에 로드해야하는지 라우터에게 알려줘야한다.<br>
+Vue 라우터에게 렌더링 위치를 알려주는 특수한 컴포넌트가 있다.<br><br>
+이제는 내장형이 된 몇 가지 컴포넌트를 사용한다.<br>
+내장형이라고 하는 이유는 Vue 앱에서 Vue 라우터를 쓸 때만 해당 컴포넌트를 사용할 수 있기 때문이다.<br>
+사용할 수 있게 된 내장 컴포넌트는 router-view 컴포넌트로 해당 위치로 선택된 컴포넌트가 로드되어야 한다고 Vue 앱에 알리는 플레이스홀더의 역할을 한다.<br>
