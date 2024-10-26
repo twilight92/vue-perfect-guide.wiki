@@ -222,7 +222,13 @@ URL이 바뀌면 다른 중요한 요소도 바뀌는데 이 중요한 요소는
 로드한 라우트에 대한 최신 정보를 담고 있는 데다가 URL이 바뀌면 업데이트되는 프로퍼티이다.<br>
 따라서 $route 객체는 언제나 최신 매개변수를 포함한다.<br>
 그래서 여기에 감시자(Watcher)를 추가하면 내장 프로퍼티인 $route가 변하는 것을 감시할 수 있다.<br><br>
-
+```js
+watch: {
+    $route(newRoute) {
+      this.loadTeamMembers(newRoute);
+    },
+  },
+```
 
 
 
