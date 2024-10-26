@@ -42,7 +42,7 @@ path는 URL에서 도메인의 뒷부분에 해당하며 라우터가 어떤 컴
 두 번째 옵션인 컴포넌트(componenet) 옵션이 등장한다.<br>
 path에 해당하는 경로의 도메인을 방문했을 때 Vue 라우터가 어떤 컴포넌트를 로드해야 하는지 정의<br><br><br>
 
-## app.use(router)
+## `app.use(router);`
 Vue 앱에 라우트의 router 상수가 있음을 알려야 한다.<br>
 app 상수에서 use 메서드를 통해 알린다.<br>
 use는 내장 메서드로 Vue 앱에 서드 파티 패키지와 다른 기능을 연결해 주는 역할을 한다.<br>
