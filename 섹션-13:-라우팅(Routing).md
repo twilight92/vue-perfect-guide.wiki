@@ -193,7 +193,7 @@ v-bind나 축약형으로 콜론`:`을 사용해서 동적 값에 바인딩할 �
 ## 감시자(Watcher)로 매개변수 데이터 업데이트 하기
 만약 특정 팀으로 가야하는 router-link가 있다고 치자.
 ```js
-<router-link to="teams/t2">2팀으로 가기</router-link>
+<router-link to="/teams/t2">2팀으로 가기</router-link>
 ```
 
 특정 매개변수에 대해 로드된 페이지가 있는데<br>
