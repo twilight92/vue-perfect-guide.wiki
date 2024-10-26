@@ -149,3 +149,23 @@ this.$router.forward();
 <br><br>
 
 ## 라우트 매개변수를 사용하여 데이터 전달하기(동적 세그먼트)
+콜론`:`과 어떤 이름이든 추가하면 동적 경로 세그먼트가 정의된다.<br><br>
+
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/teams', component: TeamsList }, // our-domain.com/teams => TeamsList
+    { path: '/users', component: UsersList }, // our-domain.com/users => UsersList
+    { path: '/teams/new'},
+    { path: '/teams/:teamId'},
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
+teamId라는 이름을 추가해서 /teams 뒤에 /무언가를 입력하면 이 라우트가 활성화 되도록 한다.<br>
+이 때 순서가 중요하다.<br>
+/teams/new라는 다른 라우트가 있을 경우 new는 동적 세그먼트가 아닌 단순한 문자이기 때문에 new가 먼저 와야한다.<br>
+뒤로 올 경우 이 동적 세그먼트 라우트가 new까지 teamId 중 하나라고 인식해서 관리하게 될 수 있기 때문이다.<br>
