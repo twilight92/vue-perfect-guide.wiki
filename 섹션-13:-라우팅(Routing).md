@@ -232,10 +232,39 @@ watch: {
 
 ### watch, $route로 처리했을 때의 문제점
 라우팅을 통해서만 로드되는 점이 문제가 된다.<br>
-이 컴포넌트를 다른 방식으로 사용하고 싶을 때,<br>
+이 컴포넌트(teamMembers)를 다른 방식으로 사용하고 싶을 때,<br>
 예를 들면 한 번은 라우팅을 통하고 다른 한 번은 템플릿의 태그를 통해 로드해서 다른 위치에서 사용하고 싶다면 문제가 될 수 있다.<br>
 따라서 해당 컴포넌트를 로드할 때 teamId 프로퍼티를 사용하도록 변경하였다.<br><br>
 
+그런데 라우터는 기본 설정상 로드된 컴포넌트에 프로퍼티를 추가하지 않는다.<br>
+teamId는 프로퍼티일 거라고  기대하면서 라우팅으로 로드했을 경우 에러가 발생한다.<br>
+이를 해결하려면 라우트 구성 코드에서 해당 컴포넌트(teamMembers)를 로드하는 라우트에 옵션을 추가하면 된다.<br><br>
+
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/teams', component: TeamsList },
+    { path: '/users', component: UsersList },
+    { path: '/teams/:teamId', component: TeamMembers, props: true }, // props 추가
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
+props 옵션을 추가하고 참(true)로 설정하면 된다.<br>
+Vue 라우터에 동적 매개변수가 $route 프로퍼티에만 전달되는 게 아니라 프로퍼티로서 컴포넌트에 전달되어야 한다고 알려주는 기능을 한다.<br>
+이제 /teamId/:teamId에서 콜론 뒤로 정의한 이름과 같은 프로퍼티가 생긴다.(이 경우 teamId)<br>
+URL 일부인 이 값은 이제 컴포넌트가 로드될 때 프로퍼티로서 전달된다.<br><br>
+
+장점은 해당 컴포넌트의 활용성이 더욱 높아진다는 것이다.<br>
+teamId 프로퍼티만 제공이 되면 어디에서나 사용할 수 있다.<br>
+더 이상 라우팅에 묶여있지 않기 때문이다.<br><br>
+
+$route 대신에 프로퍼티를 사용하면 컴포넌트를 다시 사용하는 것이 편해진다.<br>
+컴포넌트를 달리 다른 곳에서 활용할 계획이 없더라도<br>
+$route 매개변수 프로퍼티를 통해 데이터를 찾는 것보다 프로퍼티를 통해서 데이터를 받는 쪽이 더 편할 수도 있다.<br><br>
 
 
 
