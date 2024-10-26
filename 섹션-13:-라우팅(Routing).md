@@ -1,11 +1,23 @@
 ```js
-// main.js
-import { createRouter, createWebHistory } from 'vue-router';
+import { createApp } from 'vue';
+import { createRouter, createWebHashHistory } from 'vue-router';
+
+import App from './App.vue';
+import TeamsList from './components/teams/TeamsList.vue';
+import UsersList from './components/users/UsersList.vue';
 
 const router = createRouter({
-  history: createWebHistory(), // 라우팅 히스토리 관리 방법
-  routes: []
+  history: createWebHashHistory(),
+  routes: [
+    { path: '/teams', component: TeamsList }, // our-domain.com/teams => TeamsList
+    { path: '/users', component: UsersList }, // our-domain.com/teams => TeamsList
+  ],
 });
+
+const app = createApp(App);
+
+app.use(router);
+app.mount('#app');
 ```
 ## history 설정
 history는 라우팅 히스토리 관리 방법이다.<br>
@@ -28,4 +40,10 @@ path는 URL에서 도메인의 뒷부분에 해당하며 라우터가 어떤 컴
 ### componenet
 가령 /terms에 대해 특정 컴포넌트가 로드된다고 하면, 로드되어야 하는 컴포넌트가 있는데<br>
 두 번째 옵션인 컴포넌트(componenet) 옵션이 등장한다.<br>
-path에 해당하는 경로의 도메인을 방문했을 때 Vue 라우터가 어떤 컴포넌트를 로드해야 하는지 정의
+path에 해당하는 경로의 도메인을 방문했을 때 Vue 라우터가 어떤 컴포넌트를 로드해야 하는지 정의<br><br><br>
+
+## app.use(router)
+Vue 앱에 라우트의 router 상수가 있음을 알려야 한다.<br>
+app 상수에서 use 메서드를 통해 알린다.<br>
+use는 내장 메서드로 Vue 앱에 서드 파티 패키지와 다른 기능을 연결해 주는 역할을 한다.<br>
+router를 전달하면 Vue 앱이 이 router를 인식하게 된다.<br>
