@@ -146,3 +146,6 @@ this.$router.push('/teams');
 this.$router.back();
 this.$router.forward();
 ```
+<br><br>
+
+## 라우트 매개변수를 사용하여 데이터 전달하기(동적 세그먼트)
