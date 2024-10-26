@@ -1,4 +1,5 @@
 ```js
+// main.js
 import { createApp } from 'vue';
 import { createRouter, createWebHistory} from 'vue-router';
 
@@ -99,3 +100,21 @@ href 속성을 갖는 앵커 태그로 렌더링 되는데 브라우저의 기�
 `router-link-exact-active`는 현재 경로와 완벽하게 일치하는 네비게이션 항목에만 적용되<br>
 `router-link-active`는 이 항목에도 적용되지만<br>
 teams/teamid와 같이 중첩되는 라우트에도 적용된다.<br>
+
+#### 활성화 클래스를 커스텀하고 싶다면? `linkActiveClass`, `linkExactActiveClass`
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/teams', component: TeamsList }, // our-domain.com/teams => TeamsList
+    { path: '/users', component: UsersList }, // our-domain.com/users => UsersList
+  ],
+  linkActiveClass: 'active',
+});
+```
+
+라우터를 생성한 main.js를 보면 구성옵션이 더 많다.<br>
+`linkActiveClass`, `linkExactActiveClass`를 통해 다른 클래스 이름을 사용할 수 있다.<br>
+
+![image](https://github.com/user-attachments/assets/02a8d673-7872-48a4-b421-d6ff8398fa7c)<br>
