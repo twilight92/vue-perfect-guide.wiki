@@ -89,6 +89,7 @@ href 속성을 갖는 앵커 태그로 렌더링 되는데 브라우저의 기�
 브라우저에서 자체적으로 다른 HTML 파일을 로드하는 일이 없다.<br>
 대신 라우터가 href 속성의 값을 분석하고 라우팅 구성을 확인하여 알맞은 Vue 컴포넌트가 로드될 수 있도록 한다.<br><br>
 
+![image](https://github.com/user-attachments/assets/de6747b0-3c14-4d58-90c7-a5bb57e8e5f2)<br>
 `router-link-active`와 `router-link-exact-active`클래스가 추가된 것도 특징이다.<br>
 해당 클래스는 Vue 라우터가 자동으로 추가한 것으로<br>
 현재 선택된 링크, 즉 현재 활성 상태인 라우트에 대해서만 추가된다.<br>
