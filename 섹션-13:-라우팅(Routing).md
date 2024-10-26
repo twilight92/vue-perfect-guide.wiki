@@ -117,4 +117,32 @@ const router = createRouter({
 라우터를 생성한 main.js를 보면 구성옵션이 더 많다.<br>
 `linkActiveClass`, `linkExactActiveClass`를 통해 다른 클래스 이름을 사용할 수 있다.<br>
 
-![image](https://github.com/user-attachments/assets/02a8d673-7872-48a4-b421-d6ff8398fa7c)<br>
+![image](https://github.com/user-attachments/assets/02a8d673-7872-48a4-b421-d6ff8398fa7c)<br><br><br>
+
+
+## `this.$router`
+[공식 문서](https://v3.router.vuejs.org/kr/guide/essentials/navigation.html)<br>
+`this.$router`에서 사용할 수 있는 다양한 메서드가 있다.<br>
+라우터 패키지를 추가했기 때문에 `$router`를 사용할 수 있다.<br>
+
+이동을 트리거 해야할 경우 어떻게 하면 될까?<br><br>
+
+### 이동을 트리거하는 `this.$router.push()`
+변수에 일부 데이터를 저장하거나 서버에 데이터를 보낼 때 페이지 변경이 필요할 때가 있다.<br>
+양식이 제출되면 사용자를 다른 곳으로 이동시켜야 하는 경우이다.<br>
+이동뿐만 아니라 다른 것도 수행해야하는 경우 router-link를 사용하지 않는다.<br>
+
+
+```js
+this.$router.push('/teams');
+```
+
+프로그램 자체에서 이동하기 위해 push 메서드를 써서 라우팅 히스토리에 새 라우트를 푸시하는 예가 있다.<br>
+브라우저에 저장되는 라우팅 메모리에 새 라우트를 추가만 하면 된다.<br>
+가장 간단한 형태의 push는 이동하려는 경로가 담긴 문자열을 취한다.<br>
+
+### 뒤로가기 앞으로가기는 `this.$router.back()` `this.$router.forward()`
+```js
+this.$router.back();
+this.$router.forward();
+```
