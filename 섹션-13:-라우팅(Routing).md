@@ -500,3 +500,57 @@ created() {
 
 ## 이름이 있는 라우터 보기(View)로 여러 라우트 렌더링
 같은 레벨에 생성하는 여러개의 `<route-view></route-view>`
+
+### components
+components는 키-값 쌍을 정의하는 객체를 취한다.<br>
+키로는 여러 router-view를 구분하고 값으로는 해당 router-view에 로드해야하는 컴포넌트가 들어간다.<br>
+슬롯에 이름을 부여할 수 있는 것처럼 router-view에 이름을 부여하면 그 역할을 수행한다.<br><br>
+```js
+// App.vue
+<template>
+  <the-navigation></the-navigation>
+  <main>
+    <router-view></router-view> // 이름 없는 router-view
+  </main>
+  <footer>
+    <router-view name="footer"></router-view> // 이름 있는 router-view
+  </footer>
+</template>
+```
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    {
+      name: 'teams',
+      path: '/teams',
+      components: { // components는 키-값 쌍을 정의하는 객체
+        default: TeamsList,
+        footer: TeamsFooter,
+      },
+      children: [
+        {
+          name: 'team-members',
+          path: ':teamId',
+          component: TeamMembers,
+          props: true,
+        },
+      ],
+    },
+    {
+      path: '/users',
+      components: {
+        default: UsersList,
+        footer: UsersFooter,
+      },
+    },
+    { path: '/:notFound(.*)', component: NotFound },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
+슬롯에서와 마찬가지로 같은 레벨에서 router-view 하나는 이름이 없어도 괜찮다.<br>
+이름이 없는 게 기본 router-view가 된다.<br>
