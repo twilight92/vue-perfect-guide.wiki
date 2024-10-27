@@ -305,7 +305,7 @@ const router = createRouter({
 alias 옵션의 경우 URL이 바뀌지 않는다는 단점이 있다.<br>
 다른 라우트에서 같은 컴포넌트를 로드할 뿐이다.<br><br>
 
-### catchAll 라우트
+### catchAll 라우트: 지원하지 않는 라우트 대응
 ```js
 const router = createRouter({
   history: createWebHistory(),
@@ -314,12 +314,16 @@ const router = createRouter({
     { path: '/teams', component: TeamsList },
     { path: '/users', component: UsersList },
     { path: '/teams/:teamId', component: TeamMembers, props: true },
-    { path: '/:notFound(.*)'} //
+    { path: '/:notFound(.*)', redirect: '/teams' }, // catchAll 라우트
   ],
   linkActiveClass: 'active',
   linkExactActiveClass: 'exact-active',
 });
 ```
-하단에 입력한다.
-우선순위가 가장 낮으며 상단의 라우트로 처리하지 못할 때만 catchAll 라우트가 처리한다.
-
+하단에 입력한다.<br>
+우선순위가 가장 낮으며 상단의 라우트로 처리하지 못할 때만 catchAll 라우트가 처리한다.<br>
+'.*'은 정규 표현식으로 Vue 라우터가 지원하는 구문이다.<br>
+문자 조합은 어느 것이든 간에 이 경로의 값으로 사용되면 결국 로드한 이 라우터에 연결되어야 한다는 뜻이다.<br>
+마지막에 작성하지 않으면 다른 라우트를 덮어쓴다.<br><br>
+component를 사용하여 어떤 컴포넌트를 로드할지 정의하거나<br>
+redirect를 사용하여 리디렉션할 경로를 정의할 수 있다.<br><br>
