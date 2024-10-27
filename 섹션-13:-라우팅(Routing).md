@@ -271,3 +271,18 @@ $route 매개변수 프로퍼티를 통해 데이터를 찾는 것보다 프로�
 도메인 주소로 페이지에 접속하면 빈 화면이 뜬다.<br>
 라우터가 '/'라는 경로를 찾지 못하기 때문이다.<br>
 즉, '도메인 주소/'와 일치하는 라우트를 못 찾는 것이다.<br><br>
+
+### redirect 프로퍼티
+```js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' }, // TeamsList 컴포넌트를 로드하는 대신 /teams에 해당하는 라우트로 리디렉션
+    { path: '/teams', component: TeamsList },
+    { path: '/users', component: UsersList },
+    { path: '/teams/:teamId', component: TeamMembers, props: true },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
