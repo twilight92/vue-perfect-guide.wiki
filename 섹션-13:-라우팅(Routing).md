@@ -286,3 +286,17 @@ const router = createRouter({
   linkExactActiveClass: 'exact-active',
 });
 ```
+
+### alias(별칭) 옵션
+```js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/teams', component: TeamsList, alias: '/' }, // 동일한 컴포넌트를 출력한 alias 옵션의 경로 추가
+    { path: '/users', component: UsersList },
+    { path: '/teams/:teamId', component: TeamMembers, props: true },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
