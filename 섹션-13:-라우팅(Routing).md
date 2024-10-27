@@ -362,3 +362,96 @@ children 옵션은 배열을 취하며 해당 배열에는 라우트가 있다.<
 (이 경우에는 TeamList 컴포넌트)<br><br>
 
 ## 이름이 있는 라우트 및 위치 객체 더 알아보기
+### router-link to 프로퍼티
+문자열 링크만 다루지는 않는다.
+객체도 사용할 수 있다. 이 경우 :을 동적으로 바인딩한다.
+```js
+<template>
+  <li>
+    <h3>{{ name }}</h3>
+    <div class="team-members">{{ memberCount }} Members</div>
+    <router-link :to="teamMembersLink">View Members</router-link>
+  </li>
+</template>
+
+<script>
+export default {
+  props: ['id', 'name', 'memberCount'],
+  computed: {
+    teamMembersLink() {
+      return {
+        path: '/teams' + this.id
+      }
+    },
+  },
+};
+</script>
+```
+
+### Named Routes(기명 라우트) - name, params 프로퍼티
+우리가 작성한 모든 라우트에 이름을 할당할 수 있다.<br>
+라우트 구성에 name 프로퍼티만 추가하면 된다.<br>
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    {
+      name: 'teams', // Named Routes
+      path: '/teams',
+      component: TeamsList,
+      children: [
+        {
+          name: 'team-members', // Named Routes
+          path: ':teamId',
+          component: TeamMembers,
+          props: true,
+        },
+      ],
+    },
+    { path: '/users', component: UsersList },
+    { path: '/:notFound(.*)', component: NotFound },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
+
+to에 전달할 라우트 위치 객체에 name 프로퍼티 설정한다.<br>
+이 라우트에 있는 동적 세그먼트도 객체에 설정해 주어야하는데<br>
+객체에 이동하고자 하는 목적지를 나타내는 두 번째 프로퍼티 params 프로퍼티를 추가한다.<br><br>
+
+params 프로퍼티는 객체를 취하며 키-값 쌍으로 입력할 수 있다.<br>
+params에는 동적 세그먼트(:)에 사용한 이름을 넣는다.<br>
+
+```js
+<template>
+  <li>
+    <h3>{{ name }}</h3>
+    <div class="team-members">{{ memberCount }} Members</div>
+    <router-link :to="teamMembersLink">View Members</router-link>
+  </li>
+</template>
+
+<script>
+export default {
+  props: ['id', 'name', 'memberCount'],
+  computed: {
+    teamMembersLink() {
+      return {
+        name: 'team-members',
+        params: {
+          teamId: this.id,
+        },
+      };
+    },
+  },
+};
+</script>
+```
+가독성과 유지관리에도 좋지만<br>
+다른 경로를 사용하기로 할 경우 (문자열 수정)<br>
+컴포넌트로 이동해서 모든 경로를 업데이트 할 필요가 없다.<br><br>
+
+그래서 to 프로퍼티로 문자열보다 객체를 전달하는게 더 유용하다.<br><br>
