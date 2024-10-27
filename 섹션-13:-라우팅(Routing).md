@@ -304,3 +304,22 @@ const router = createRouter({
 ```
 alias 옵션의 경우 URL이 바뀌지 않는다는 단점이 있다.<br>
 다른 라우트에서 같은 컴포넌트를 로드할 뿐이다.<br><br>
+
+### catchAll 라우트
+```js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    { path: '/teams', component: TeamsList },
+    { path: '/users', component: UsersList },
+    { path: '/teams/:teamId', component: TeamMembers, props: true },
+    { path: '/:notFound(.*)'} //
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+```
+하단에 입력한다.
+우선순위가 가장 낮으며 상단의 라우트로 처리하지 못할 때만 catchAll 라우트가 처리한다.
+
