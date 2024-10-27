@@ -614,3 +614,45 @@ savedPosition 메서드는 자동으로 인수를 세 개 갖는데<br>
 위 코드는 사용자 경험 개선을 위해 savedPosition를 이용해 값이 있는지 검사한 후<br>
 값이 null이 아니라면 savedPosition을 반환하는 코드이다.<br>
 savedPosition 메서드는 페이지가 바뀌었을 때 이동할 브라우저의 스크롤 위치를 나타내는 객체를 반환한다.<br><br>
+
+## 네비게이션 가드
+네비게이션 가드는 인증과 같은 기능을 추가할 때 유용하게 쓰인다.<br>
+인증하지 않은 사용자가 특정 라우트에 액세스할 수 없도록 방지하는 경우를 예로 들 수 있다.<br>
+하지만 일부 코드를 실행하고 싶을 때 페이지 변화를 감지하기에도 유용하며<br>
+사용자가 양식을 수정하고 저장하지 않은 상태에서 실수로 페이지를 나가지 않도록 방지하는 데에도 도움이 된다.<br><br>
+
+```js
+// main.js
+const router = createRouter({ 생략 });
+
+router.beforeEach(function (to, from, next) {
+  console.log('Global beforeEach');
+  console.log(to, from);
+  next();
+  //   next(false);
+  //   next('/user');
+});
+
+const app = createApp(App);
+```
+main.js 파일에 생성한 라우터인 메인 라우터에서<br>
+Vue 앱으로 router를 전달하기 전에<br>
+이렇게 router.beforeEach를 호출할 수 있다.<br><br>
+
+beforeEach는 내장된 메서드이며 함수를 인수로서 취한다.<br>
+Vue 라우터는 우리가 한 페이지에서 다른 페이지로 이동(navigate)할 때마다 작성한 함수를 호출한다.<br>
+beforeEach의 네비게이션 동작인 인수로 사용된 함수가 호출된다.<br><br>
+
+이 함수는 라우터로부터 가져온 세 개의 인수를 취하는데<br>
+이동할 페이지의 라우트 객체인 to와<br>
+이동하기 전 페이지의 라우트 객체인 from이 있고<br>
+우리가 네비게이션 동작을 승인하거나 취소하기 위해 호출해야하는 함수인 next 가 있다.<br>
+원하지 않을 때 네비게이션 동작을 취소할 수 있다.<br><br>
+
+next()를 호출하면 페이지 이동을 승인(next(true)오 이동을 승인),<br>
+next(false)와 같이 false 전달 시 페이지 이동을 취소한다.<br>
+
+이 외에 문자열이나 위치 객체를 전달할 수도 있다.<br>
+문자열에는 이동하려는 라우트를 작성(상단에 등록한 라우트 중 하나)<br>
+혹은 라우트를 나타내는 네비게이션 객체를 전달한다.<br><br>
+
