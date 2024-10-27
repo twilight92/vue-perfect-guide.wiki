@@ -286,6 +286,8 @@ const router = createRouter({
   linkExactActiveClass: 'exact-active',
 });
 ```
+redirect 프로퍼티를 쓰면 URL이 바뀐다.<br>
+실제로 다른 경로로 리디렉션하기 때문이다.<br><br>
 
 ### alias(별칭) 옵션
 ```js
@@ -300,3 +302,5 @@ const router = createRouter({
   linkExactActiveClass: 'exact-active',
 });
 ```
+alias 옵션의 경우 URL이 바뀌지 않는다는 단점이 있다.<br>
+다른 라우트에서 같은 컴포넌트를 로드할 뿐이다.<br><br>
