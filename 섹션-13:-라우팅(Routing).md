@@ -779,5 +779,32 @@ export default {
 };
 ```
 
+## afterEach
+```js
+// main.js
+router.beforeEach(function (to, from, next) {
+  (생략)
+});
 
+router.afterEach(function (to, from) {
+  // sending analytics data
+  console.log('Global afterEach');
+  console.log(to, from);
+});
 
+const app = createApp(App);
+```
+router에 추가할 수 있는 전역 가드가 하나 더 있는데 바로 afterEach 가드이다.<br>
+afterEach에는 함수가 필요하며 함수는 화살표 함수나 어떤 식으로 정의해도 괜찮다.<br>
+afterEach는 to와 from을 인수로 취하지만, 한 번 실행되면 이동이 승인되기 때문에 next 함수는 필요하지 않다.<br><br>
+
+afterEach는 이동을 거부하도록 변경할 수 없다.<br>
+거부는 before 훅이나 가드로만 가능하다.<br>
+대신 afterEach 가드는 서버에 분석 데이터를 보내는 데에 유용하다.<br>
+요컨데 이동 액션이나 사용자의 페이지 변경을 로그로 남기는 것을 afterEach로 수행할 수 있다.<br><br>
+
+이동이 승인된 뒤라 사용자가 화면에서 볼 내용 등은 제어할 수 없고<br>
+console.log로 to와 from을 출력하거나 서버로 데이터를 보내는 정도가 끝이다.<br><br>
+
+![image](https://github.com/user-attachments/assets/56fe3d77-49fd-49d5-b393-b2273c2d91f7)<br>
+모든 이동 액션 끝에 Global afterEach가 있다.<br><br>
