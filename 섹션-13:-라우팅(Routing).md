@@ -329,3 +329,34 @@ component를 사용하여 어떤 컴포넌트를 로드할지 정의하거나<br
 redirect를 사용하여 리디렉션할 경로를 정의할 수 있다.<br><br>
 
 ## 중첩 라우트 사용하기
+### children 옵션
+```js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    {
+      path: '/teams',
+      component: TeamsList,
+      children: [ // 중첩 라우트
+        { path: ':teamId', component: TeamMembers, props: true },
+      ],
+    },
+    { path: '/users', component: UsersList },
+    { path: '/:notFound(.*)', component: NotFound },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+});
+
+```
+children 옵션은 배열을 취하며 해당 배열에는 라우트가 있다.<br>
+그러므로 routes에 설정한 동일한 라우트를 children 옵션에 추가한다.<br><br>
+
+자식 라우트에는 전체 경로를 중복해서 작성할 필요가 없다.<br>
+(/teams 뒤에 따라올 세그먼트인 :teamId만 작성한다.)<br><br>
+
+이 때, router-view 컴포넌트는 앱 전체에 사용하는 최상단의 컴포넌트로 오직 루트 라우트만 다룬다.<br>
+따라서 자식 라우트는 router-view에 렌더링 되지 않는다.<br>
+대신 현재 자식 라우트를 자식 컴포넌트로 정의한 부모 컴포넌트에 두 번째 router-view를 추가해야한다.<br>
+(이 경우에는 TeamList 컴포넌트)<br><br>
