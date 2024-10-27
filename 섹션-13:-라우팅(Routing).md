@@ -327,3 +327,5 @@ const router = createRouter({
 마지막에 작성하지 않으면 다른 라우트를 덮어쓴다.<br><br>
 component를 사용하여 어떤 컴포넌트를 로드할지 정의하거나<br>
 redirect를 사용하여 리디렉션할 경로를 정의할 수 있다.<br><br>
+
+## 중첩 라우트 사용하기
