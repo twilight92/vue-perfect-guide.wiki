@@ -808,3 +808,8 @@ console.log로 to와 from을 출력하거나 서버로 데이터를 보내는 �
 
 ![image](https://github.com/user-attachments/assets/56fe3d77-49fd-49d5-b393-b2273c2d91f7)<br>
 모든 이동 액션 끝에 Global afterEach가 있다.<br><br>
+
+## 라우트 Leave 가드
+사용자가 페이지를 떠나려 할 때 호출되는 유용한 가드
+떠나기 직전에 기존 컴포넌트에서 어떤 코드를 실행햐ㅐ야 할 수도 있다.
+(페이지를 떠나는 액션을 거부할 수 있음)
