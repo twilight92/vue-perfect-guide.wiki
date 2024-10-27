@@ -455,3 +455,46 @@ export default {
 컴포넌트로 이동해서 모든 경로를 업데이트 할 필요가 없다.<br><br>
 
 그래서 to 프로퍼티로 문자열보다 객체를 전달하는게 더 유용하다.<br><br>
+
+## 쿼리 매개변수 사용하기
+위처럼 객체 형태로 위치를 나타내거나 링크의 목적지를 작성하는 방법은<br>
+이름을 사용하거나 긴 문자열이 아닌, 보다 쉬운 방법으로 링크를 설정한다는 점 외에도 또 다른 유용한 점이 있다.<br>
+필요한 정보를 추가할 수 있기 때문이다.<br><br>
+
+**쿼리 매개변수**란 라우트나 일부 URL 물음표 뒤에 나타나는 것으로<br>
+예를 들면 ?sort=asc와 같은 것이다.<br>
+쿼리 매개변수는 라우트 매개변수에 작성하는 선택 사항으로<br>
+컴포넌트를 찾거나 로드할 때 필요한 것은 아니지만 컴포넌트에 정보를 전달할 때 사용할 수 있다.<br><br>
+
+### query 프로퍼티
+```js
+// TeamsItem.vue
+export default {
+  props: ['id', 'name', 'memberCount'],
+  computed: {
+    teamMembersLink() {
+      return {
+        name: 'team-members',
+        params: {
+          teamId: this.id,
+        },
+        query: { // 쿼리 매개변수
+          sort: 'asc',
+        },
+      };
+    },
+  },
+};
+```
+![image](https://github.com/user-attachments/assets/bb172b95-c666-4ce1-bc1e-de69a8de821c)<br>
+
+만약 해당 쿼리 매개변수를 통해 로드하는 컴포넌트에 사용한다면(이 경우 TeamMembers)
+`this.$route.query`를 넣어 콘솔에 값을 출력할 수 있다.
+```js
+// TeamMembers.vue
+created() {
+    console.log(this.$route.query);
+  },
+```
+![image](https://github.com/user-attachments/assets/39acc276-3b2a-4c13-8739-4ba992534375)<br>
+
