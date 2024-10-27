@@ -553,4 +553,64 @@ const router = createRouter({
 });
 ```
 슬롯에서와 마찬가지로 같은 레벨에서 router-view 하나는 이름이 없어도 괜찮다.<br>
-이름이 없는 게 기본 router-view가 된다.<br>
+이름이 없는 게 기본 router-view가 된다.<br><br>
+
+## 스크롤 동작 제어하기
+### scrollBehavior 프로퍼티
+라우트를 이동할 때마다 스크롤을 올려서 사용자가 페이지 하단에 머무르지 않고<br>
+항상 전체 페이지를 새로 확인할 수 있게 함<br>
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    {
+      name: 'teams',
+      path: '/teams',
+      components: {
+        default: TeamsList,
+        footer: TeamsFooter,
+      },
+      children: [
+        {
+          name: 'team-members',
+          path: ':teamId',
+          component: TeamMembers,
+          props: true,
+        },
+      ],
+    },
+    {
+      path: '/users',
+      components: {
+        default: UsersList,
+        footer: UsersFooter,
+      },
+    },
+    { path: '/:notFound(.*)', component: NotFound },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+  scrollBehavior(to, from, savedPosition) { // scrollBehavior
+    if (savedPosition) {
+      return savedPosition;
+    }
+
+    return { left: 0, top: 0 };
+  },
+});
+```
+savedPosition 프로퍼티는 사실 메서드이다.<br>
+페이지가 바뀔 때마다 Vue 라우터로 호출하는 메서드이다.<br><br>
+
+savedPosition 메서드는 자동으로 인수를 세 개 갖는데<br>
+`to`, `from`, `savedPosition`이다.<br><br>
+
+`to`와 `from`은 라우트 객체이다.<br>
+컴포넌트 내부에서 this.$route로 얻는 값이다.<br>
+이동할 페이지와 이동하기 전의 페이지를 나타낸다.<br><br>
+
+위 코드는 사용자 경험 개선을 위해 savedPosition를 이용해 값이 있는지 검사한 후<br>
+값이 null이 아니라면 savedPosition을 반환하는 코드이다.<br>
+savedPosition 메서드는 페이지가 바뀌었을 때 이동할 브라우저의 스크롤 위치를 나타내는 객체를 반환한다.<br><br>
