@@ -488,13 +488,15 @@ export default {
 ```
 ![image](https://github.com/user-attachments/assets/bb172b95-c666-4ce1-bc1e-de69a8de821c)<br>
 
-만약 해당 쿼리 매개변수를 통해 로드하는 컴포넌트에 사용한다면(이 경우 TeamMembers)
-`this.$route.query`를 넣어 콘솔에 값을 출력할 수 있다.
+만약 해당 쿼리 매개변수를 통해 로드하는 컴포넌트에 사용한다면(이 경우 TeamMembers)<br>
+`this.$route.query`를 넣어 콘솔에 값을 출력할 수 있다.<br>
 ```js
 // TeamMembers.vue
 created() {
     console.log(this.$route.query);
   },
 ```
-![image](https://github.com/user-attachments/assets/39acc276-3b2a-4c13-8739-4ba992534375)<br>
+![image](https://github.com/user-attachments/assets/39acc276-3b2a-4c13-8739-4ba992534375)<br><br>
 
+## 이름이 있는 라우터 보기(View)로 여러 라우트 렌더링
+같은 레벨에 생성하는 여러개의 `<route-view></route-view>`
