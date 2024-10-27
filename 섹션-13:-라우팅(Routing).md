@@ -656,3 +656,128 @@ next(false)와 같이 false 전달 시 페이지 이동을 취소한다.<br>
 문자열에는 이동하려는 라우트를 작성(상단에 등록한 라우트 중 하나)<br>
 혹은 라우트를 나타내는 네비게이션 객체를 전달한다.<br><br>
 
+## 네비게이션 가드 자세히 알아보기
+전역 가드만 있는 것이 아니다.<br>
+beforeEach(function)는 모든 네비게이션 액션(action)에서<br>
+어느 라우트로부터 어느 라우트로 이동하는지는 전혀 상관 없이 실행된다.<br>
+그러나 개별 라우트를 보호해야 할 때가 있다.<br><br>
+
+if 검사를 사용해서 to, from 객체를 확인하고<br>
+라우트에 따라 다른 로직을 사용해서 개별 라우트를 보호할 수도 있지만<br>
+beforeEach 네비게이션 가드를 각 라우트에 설정하는 방법도 있다.<br><br>
+
+### beforeEnter
+```js
+// main.js
+const router = createRouter({
+  routes: [
+    {
+      path: '/users',
+      components: {
+        default: UsersList,
+        footer: UsersFooter,
+      },
+      beforeEnter(to, from, next) { // beforeEnter
+        console.log('users beforeEnter');
+        console.log(to, from);
+        next();
+      },
+    },
+  ],
+});
+
+router.beforeEach(function (to, from, next) {
+  console.log('Global beforeEach');
+  console.log(to, from);
+  next();
+});
+
+const app = createApp(App);
+```
+라우트가 하나일 때 beforeEach를 쓰지 않고 beforeEnter를 쓴다.<br>
+beforeEach와 마찬가지로 인수로 to, from, next가 필요하다.<br><br>
+
+콘솔에서 Global beforeEach의 실행을 볼 수 있는데,<br>
+이 가드는 네비게이션 액션이 있을 때마다 실행되므로 당연한 일이다.<br><br>
+
+콘솔 중간에는 users beforeEnter와 to, from이 출력된다.<br><br>
+
+### beforeRouteEnter 메서드
+만일 훅(beforeEach, beforeEnter)을 라우트 수준이나 라우트 구성에 등록하고 싶지 않으면<br>
+컴포넌트에 새로운 훅이나 메서드를 추가하는 것도 가능하다.<br><br>
+```js
+// UserList.vue
+import UserItem from './UserItem.vue';
+
+export default {
+  components: {
+    UserItem,
+  },
+  inject: ['users'],
+  methods: {
+    confirmInput() {
+      this.$router.push('/teams');
+    },
+  },
+  beforeRouteEnter(to, from, next) { // beforeRouteEnter
+    console.log('UsersList Cmp beforeRouteEnter');
+    console.log(to, from);
+    next();
+  },
+};
+```
+UserList.vue 파일의 컴포넌트 구성 객체에<br>
+created나 mounted 같은 Vue 생명 주기 메서드나<br>
+beforeRouteEnter 메서드를 추가할 수 있다.<br><br>
+
+Vue 라우터를 사용하면 메서드가 먼저 호출된 후 이 컴포넌트로의 이동이 승인된다.<br>
+beforeRouteEnter 메서드에는 to, from, next가 들어가니 이전과 똑같은 작업을 하면 된다.<br><br>
+
+![image](https://github.com/user-attachments/assets/4437df0a-6828-4276-985a-d9f5c8dca6a2)<br>
+이 순서대로 네비게이션 가드가 실행된다.<br>
+언제나 전역 가드가 먼저 실행되고<br>
+라우트 구성수준<br>
+컴포넌트 수준이다.<br><br>
+
+이동이 승인되기 전에 훅이 모두 실행되기 때문에<br>
+next를 호출할 수 있고 실제로 호출해서<br>
+작업 이동을 승인/거부하거나 다른 곳으로 리디렉션한다.<br><br>
+
+### beforeRouteUpdate 메서드
+Vue는 라우트가 바뀌어서 새로운 데이터를 가지고 이 컴포넌트를 재사용해야 할 때마다 beforeRouteUpdate 메서드를 호출한다.
+beforeRouteUpdate 메서드에도 to, from, next가 필요하고
+마찬가지로 next를 사용해서 이동을 승인하거나 거부할 수 있다.
+```js
+// TeamMembers.vue
+import UserItem from '../users/UserItem.vue';
+
+export default {
+  inject: ['users', 'teams'],
+  props: ['teamId'],
+  components: {
+    UserItem,
+  },
+  data() {
+    return {
+      teamName: '',
+      members: [],
+    };
+  },
+  methods: {
+    (생략)
+  },
+  created() {
+    (생략)
+  },
+  beforeRouteUpdate(to, from, next) { // beforeRouteUpdate
+    console.log('TeamMembers Cmp beforeRouteUpdate');
+    next();
+  },
+  watch: {
+    (생략)
+  },
+};
+```
+
+
+
