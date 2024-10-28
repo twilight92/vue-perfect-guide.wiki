@@ -810,6 +810,60 @@ console.log로 to와 from을 출력하거나 서버로 데이터를 보내는 �
 모든 이동 액션 끝에 Global afterEach가 있다.<br><br>
 
 ## 라우트 Leave 가드
-사용자가 페이지를 떠나려 할 때 호출되는 유용한 가드
-떠나기 직전에 기존 컴포넌트에서 어떤 코드를 실행햐ㅐ야 할 수도 있다.
-(페이지를 떠나는 액션을 거부할 수 있음)
+사용자가 페이지를 떠나려 할 때 호출되는 유용한 가드<br>
+사용자가 실수로 입력 데이터를 날리는 것을 방지할 때 필요하다.<br>
+떠나기 직전에 기존 컴포넌트에서 페이지를 떠나는 액션을 확인하고 거부하여 사용자 경험을 개선할 수 있다.<br><br>
+
+
+컴포넌트를 떠날 때는 Vue가 인식하는 unmounted 생명 주기 훅을 쓰면 된다.<br>
+unmounted를 콘솔에 출력하도록 하면 사용자 페이지를 떠날 때마다 출력된다.<br>
+그러나 훅이 실행되고 나서(이동이 승인된 후에) 실행되어서 이동을 취소할 수는 없다.<br><br>
+
+Vue 라우터를 이용 중이라면 beforeRouteLeave 가드를 이용할 수 있다.<br>
+(호출 순서: beforeRouteLeave → beforeEach → beforeEnter)<br>
+![image](https://github.com/user-attachments/assets/53e6ef56-2cbc-4eae-85ed-789d1213ee92)<br><br>
+
+
+이 때 가장 중요한 것은 next를 사용해서<br>
+이동을 승인하거나 특정한 경우에만 확인하게 할 수 있다는 점이다.<br>
+```js
+// UsersList.vue
+export default {
+  components: {
+    UserItem,
+  },
+  inject: ['users'],
+  data() {
+    return {
+      changesSaved: false,
+    };
+  },
+  methods: {
+    confirmInput() {
+      this.$router.push('/teams');
+    },
+    saveChanged() {
+      this.changesSaved = true;
+    },
+  },
+  beforeRouteEnter(to, from, next) {
+    console.log('UsersList Cmp beforeRouteEnter');
+    console.log(to, from);
+    next();
+  },
+  beforeRouteLeave(to, from, next) { // beforeRouteLeave
+    console.log('UsersList Cmp beforeRouteLeave');
+    console.log(to, from);
+
+    if (this.changesSaved) {
+      next();
+    } else {
+      const userWantsToLeave = confirm('정말 나갈거야? 아직 저장 안 함');
+      next(userWantsToLeave);
+    }
+  },
+  unmounted() {
+    console.log('unmounted');
+  },
+};
+```
