@@ -867,3 +867,86 @@ export default {
   },
 };
 ```
+
+## 라우트 메타데이터 활용하기
+어떤 라우트에도 라우트 구성에 메타(meta) 프로퍼티를 추가할 수 있다.<br>
+메타에는 객체 또는 다양한 값을 넣을 수 있다.<br>
+예를들어 needsAuth를 추가하고 참(true)으로 설정할 수 있다.<br><br>
+
+메타 프로퍼티가 유용한 것은<br>
+바로 라우트 객체나 $route 객체가 있는 곳 모두에서 메타 필드에 엑세스할 수 있어서이다.<br>
+컴포넌트 내부에서도 사용할 수 있고<br>
+라우트에 로드된 컴포넌트에 데이터를 전달할 수도 있고<br>
+네비게이션 가드는 to와 from 객체에 액세스할 수 있기 때문에 네비게이션 가드에도 사용할 수 있다.<br><br>
+
+메타 프로퍼티를 이렇게 추가해서 이 라우트에 인증이 필요하다고 표시할 수 있고<br>
+전역 beforeEach 라우트에 가서 사용자가 가려는 라우트의 메타 필드 needsAuth가 참(truthy)인지 if 검사를 할 수 있다.<br>
+(사용자의 인증 여부 확인 가능)<br>
+
+이렇게 하면 모든 라우트에 실행되는 전역 네비게이션 가드를 사용하면서도<br>
+개별 라우트에 첨부된 메타 데이터를 기반으로 다른 동작을 실행할 수 있다.<br>
+라우트에 첨부된 메타 데이터를 기반으로 다른 작업을 하게 해주므로<br>
+세련되게 전역 네비게이션 가드를 사용하는 방법이라고 할 수 있다.<br><br>
+
+```js
+// main.js
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', redirect: '/teams' },
+    {
+      name: 'teams',
+      path: '/teams',
+      meta: { // meta
+        needsAuth: true,
+      },
+      components: {
+        default: TeamsList,
+        footer: TeamsFooter,
+      },
+      children: [
+        {
+          name: 'team-members',
+          path: ':teamId',
+          component: TeamMembers,
+          props: true,
+        },
+      ],
+    },
+    {
+      path: '/users',
+      components: {
+        default: UsersList,
+        footer: UsersFooter,
+      },
+      beforeEnter(to, from, next) {
+        console.log('users beforeEnter');
+        console.log(to, from);
+        next();
+      },
+    },
+    { path: '/:notFound(.*)', component: NotFound },
+  ],
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'exact-active',
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition;
+    }
+
+    return { left: 0, top: 0 };
+  },
+});
+
+router.beforeEach(function (to, from, next) {
+  console.log('Global beforeEach');
+  console.log(to, from);
+  if (to.meta.needsAuth) { // meta
+    console.log('Needs auth!');
+    next();
+  } else {
+    next();
+  }
+});
+
+```
