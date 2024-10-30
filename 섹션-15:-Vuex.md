@@ -101,7 +101,7 @@ app.use(store);
 
 app.mount('#app');
 ```
-
+<br><br>
 
 ### 변형(Mutations)
 애플리케이션 어디에서나 상태를 바꿀 수 있는 것이 이상적인 상황이 아니다.<br><br>
@@ -161,4 +161,78 @@ export default {
 ```
 상태가 업데이트되는 로직을 컴포넌트 밖으로 옮겼다.<br>
 그리고 해당 변형을 커밋했다.<br>
-변형을 사용하여 좀 더 멋지고 예측 가능한 상태를 업데이트할 수 있게 되었다.<br>
+변형을 사용하여 좀 더 멋지고 예측 가능한 상태를 업데이트할 수 있게 되었다.<br><br>
+
+#### 페이로드를 사용하여 변형(Mutation)에 데이터 전달
+어떤 변형(Mutation) 메서드는 인수를 요구하기도 한다.<br>
+위 예제의 경우, 하드코딩이 아닌 변형이 커밋(commit)될 때 정의한 값을 더하고 싶다.<br>
+이렇게 하기 위해서 변형에 두 번째 인수인 payload를 추가한다.<br>
+```js
+// main.js
+import { createApp } from 'vue';
+import { createStore } from 'vuex';
+
+import App from './App.vue';
+
+const store = createStore({
+  state() {
+    return {
+      counter: 0,
+    };
+  },
+  mutations: {
+    increment(state) {
+      state.counter = state.counter + 1;
+    },
+    increase(state, payload) { // payload
+      state.counter = state.counter + payload.value;
+    },
+  },
+});
+
+const app = createApp(App);
+
+app.use(store);
+
+app.mount('#app');
+```
+```js
+// ChangeCounter.vue
+<template>
+  <button @click="addOne">Add 10</button>
+</template>
+
+<script>
+export default {
+  methods: {
+    addOne() {
+      this.$store.commit('increase', { value: 10 });
+    },
+  },
+};
+</script>
+```
+어떤 변형(Mutation) 메서드는 인수를 요구하기도 한다.<br>
+위의 예제에서는 더하고자 하는 값을 하드코딩하였으나<br>
+이번에는 하드코딩된 값이 아닌 변형이 커밋(Commit)될 때 정의한 값을 더하고 싶다면?<br><br>
+
+변형에 두 번째 인수인 payload를 추가한다.<br>
+인수의 이름은 원하는 대로 지을 수 있지만 여기서는 payload를 사용했다.<br>
+payload의 타입은 무엇이든 상관없다.(숫자, 문자열, 객체 모두 OK)<br><br>
+
+이 예제에서는 value 프로퍼티가 있는 객체라고 가정했다.<br>
+따라서 호출할 때도 value 프로퍼티를 가진 객체를 받도록 작성했다.<br><br>
+
+#### 다른 방식으로 commit하는 법
+commit을 호출하고 객체를 전달할 수 있다.<br>
+이 객체에는 type 프로퍼티가 필요하고 여기에 커밋해야 할 변형의 이름을 넣는다.<br>
+추가로, 원하는 만큼 많은 프로퍼티를 넣을 수 있다.<br>
+예를들면 위 예제에서 필요한 value 프로퍼티이다.<br>
+그러면 이 객체는 increase 변형의 payload로 제공된다.<br>
+그저 커밋하는 다른 방식이며 어떤 방식을 사용해도 무방하다.<br><br>
+
+#### 정리
+컴포넌트 내부에서 변형을 커밋하여<br>
+컴포넌트 내부에 상태를 직접 변경하지 않았다.<br>
+직접 변경하지 않았다는 사실이 매우 중요하다.<br><br>
+ 
