@@ -52,7 +52,43 @@ Vuex는 이런 부분을 도와준다.
 - 오류도 덜 발생한다<br>지켜야 할 규칙이 명확히 정의된 데이터 플로우가 있기 때문이다.
 <br><br>
 
-## 변형(Mutations)
+## 저장소 생성(createStore) 및 사용
+Vuex 저장소는 앱당 하나가 있어야 한다.<br>
+createStore 함수를 불러온다.<br>
+(어떠한 패턴을 발견할 수 있는데 메인 Vue 앱은 createApp, 라우터는 createRouter, 저장소는 createStore이다.)<br><br>
+
+createStore를 호출하는데<br>
+createStore는 저장소를 구성한 객체를 취한다.<br>
+
+```js
+import { createApp } from 'vue';
+import { createStore } from 'vuex'; // 저장소 생성
+
+import App from './App.vue';
+
+const store = createStore({
+  state() {
+    return {
+      counter: 0,
+    };
+  },
+});
+
+const app = createApp(App);
+
+app.use(store); // app.use를 호출해 저장소를 전달
+
+app.mount('#app');
+```
+### 상태(state)
+저장소 구축 시 가장 중요한 건 바로 state인데<br>
+state는 상태 객체를 반환하는 메서드이다.(컴포넌트의 data와 비슷하다.)<br>
+이게 애플리케이션의 상태가 된다.<br>
+즉, 이 객체는 애플리케이션 전체와 관련된 데이터를 보유하고<br>
+저장소는 전체 애플리케이션당 하나만 가진다.<br>
+
+
+### 변형(Mutations)
 명확하게 정의된 메서드로 상태를 업데이트하는 로직을 가지고 있다.<br>
 이는 컴포넌트 내부에 있으며 직접 상태를 바꾸는 대신에 변형을 트리거하게 된다.<br>
 변형을 트리거함으로써 상태를 편집하고자 하는 모든 컴포넌트는 같은 방식으로 동작하게 된다.<br>
