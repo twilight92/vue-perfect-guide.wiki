@@ -67,11 +67,6 @@ import { createStore } from 'vuex'; // 저장소 생성
 import App from './App.vue';
 
 const store = createStore({
-  state() {
-    return {
-      counter: 0,
-    };
-  },
 });
 
 const app = createApp(App);
@@ -86,9 +81,84 @@ state는 상태 객체를 반환하는 메서드이다.(컴포넌트의 data와 
 이게 애플리케이션의 상태가 된다.<br>
 즉, 이 객체는 애플리케이션 전체와 관련된 데이터를 보유하고<br>
 저장소는 전체 애플리케이션당 하나만 가진다.<br>
+```js
+import { createApp } from 'vue';
+import { createStore } from 'vuex';
+
+import App from './App.vue';
+
+const store = createStore({
+  state() { // 상태 객체를 반환하는 메서드
+    return {
+      counter: 0,
+    };
+  },
+});
+
+const app = createApp(App);
+
+app.use(store);
+
+app.mount('#app');
+```
 
 
 ### 변형(Mutations)
-명확하게 정의된 메서드로 상태를 업데이트하는 로직을 가지고 있다.<br>
-이는 컴포넌트 내부에 있으며 직접 상태를 바꾸는 대신에 변형을 트리거하게 된다.<br>
+애플리케이션 어디에서나 상태를 바꿀 수 있는 것이 이상적인 상황이 아니다.<br><br>
+
+변형(Mutations)은 명확하게 정의된 메서드로 상태를 업데이트하는 로직을 가지고 있다.<br>
+이는 컴포넌트 내부에 있으며 직접 상태를 바꾸는 대신에 **변형을 트리거**하게 된다.<br>
 변형을 트리거함으로써 상태를 편집하고자 하는 모든 컴포넌트는 같은 방식으로 동작하게 된다.<br>
+```js
+// main.js
+import { createApp } from 'vue';
+import { createStore } from 'vuex';
+
+import App from './App.vue';
+
+const store = createStore({
+  state() {
+    return {
+      counter: 0,
+    };
+  },
+  mutations: {
+    increment(state) {
+      // 메서드는 자동으로 현재 상태를 인수로 받는다.(인수로 받도록 Vuex가 보장)
+      state.counter = state.counter + 1;
+    },
+  },
+});
+
+const app = createApp(App);
+
+app.use(store);
+
+app.mount('#app');
+```
+mutations는 객체를 받고 이 객체에 메서드를 정의한다.<br>
+메서드는 자동으로 현재 상태를 인수로 받도록 Vuex가 보장한다.<br>
+Vuex는 이 메서드가 트리거 될 때 현재 상태를 준다.(최신 상태 보장)<br>
+로직을 바꾸어야 한다면 여기서 바꾸면 된다.<br><br>
+
+이제 상태를 바꿔야 하는 모든 곳에서 변형을 트리거 한다.<br>
+
+```js
+// ChangeCounter.vue
+<template>
+  <button @click="addOne">Add 1</button>
+</template>
+
+<script>
+export default {
+  methods: {
+    addOne() {
+      this.$store.commit('increment');
+    },
+  },
+};
+</script>
+```
+상태가 업데이트되는 로직을 컴포넌트 밖으로 옮겼다.<br>
+그리고 해당 변형을 커밋했다.<br>
+변형을 사용하여 좀 더 멋지고 예측 가능한 상태를 업데이트할 수 있게 되었다.<br>
