@@ -244,12 +244,6 @@ commit을 호출하고 객체를 전달할 수 있다.<br>
 컴포넌트 내부에서 상태를 직접 편집해서도 안되지만<br>
 직접 상태를 읽어오는 것도 이상적이지 않을 수 있다.<br>
 왜? <br>
-
-Getter는 상태를 **조회**하는 역할을 한다.<br>
-단순히 상태 값을 반환할 뿐만 아니라 **계산된 상태(Computed State)**를 제공할 때 사용한다.<br>
-Getter는 **캐싱**되어 동일한 결과에 대해서는 대시 계산하지 않고 기존 결과를 반환해 성능을 최적화 한다.<br>
-store.getters를 통해 조회하며 상태를 가공해서 새로운 값을 반환한다.<br><br>
-
 ```js
 const store = createStore({
   state() {
@@ -265,5 +259,42 @@ const store = createStore({
 });
 
 console.log(store.getters.doubleCount); // 20
+```
+Getter는 상태를 **조회**하는 역할을 한다.<br>
+단순히 상태 값을 반환할 뿐만 아니라 **계산된 상태(Computed State)**를 제공할 때 사용한다.<br>
+Getter는 **캐싱**되어 동일한 결과에 대해서는 대시 계산하지 않고 기존 결과를 반환해 성능을 최적화 한다.<br>
+store.getters를 통해 조회하며 상태를 가공해서 새로운 값을 반환한다.<br><br>
+
+```js
+const store = createStore({
+  state() {
+    return {
+      counter: 0,
+    };
+  },
+  mutations: {
+    increment(state) {
+      state.counter = state.counter + 1;
+    },
+    increase(state, payload) {
+      state.counter = state.counter + payload.value;
+    },
+  },
+  getters: {
+    finalCounter(state) {
+      return state.counter * 2;
+    },
+    normalizedCounter(_, getters) { // _ 의미: state(상태)가 들어가는 자리인데 관행으로 두 번째 인수를 얻기 위해 이 인수를 사용하지만 이 인수로 작업하지 않는 다는 뜻으로 _(언더바)를 사용
+      const finalCounter = getters.finalCounter; // 두 번째 인수 getters를 참조하여 코드 복제 방지
+      if (finalCounter < 0) {
+        return 0;
+      }
+      if (finalCounter > 100) {
+        return 100;
+      }
+      return finalCounter;
+    },
+  }
+});
 ```
 
