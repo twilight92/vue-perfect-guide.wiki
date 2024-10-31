@@ -248,8 +248,7 @@ commit을 호출하고 객체를 전달할 수 있다.<br>
 Getter는 상태를 **조회**하는 역할을 한다.<br>
 단순히 상태 값을 반환할 뿐만 아니라 **계산된 상태(Computed State)**를 제공할 때 사용한다.<br>
 Getter는 **캐싱**되어 동일한 결과에 대해서는 대시 계산하지 않고 기존 결과를 반환해 성능을 최적화 한다.<br>
-store.getters를 통해 조회하며<br>
-상태를 가공해서 새로운 값을 반환한다.<br><br>
+store.getters를 통해 조회하며 상태를 가공해서 새로운 값을 반환한다.<br><br>
 
 ```js
 const store = createStore({
