@@ -476,18 +476,21 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 참고) 위 처럼 배열을 사용하면 getters의 이름과 동일해야하는데,<br>
 객체를 사용하면 getters와 이름이 달라도 연동이 가능하다.<br>
 ![image](https://github.com/user-attachments/assets/006f4c24-7ac0-4927-b085-70eb91e7a1c8)<br>
+<br><br>
 
-
-
-
+## mapMutations
+![image](https://github.com/user-attachments/assets/987263b4-2efa-4e16-a412-b78518e295e0)<br>
+<br><br>
 
 ## mapActions
-보통 Vuex에서 액션을 사용할 때마다 `this.$store.dispatch('액션 이름')`을 직접 호출하는 대신,
-`mapActions`를 사용하면 액션을 컴포넌트의 메서드처럼 간단히 호출할 수 있다.
+![image](https://github.com/user-attachments/assets/38d413e1-6adb-426a-9c15-a8dbab6485c7)<br>
+
+보통 Vuex에서 액션을 사용할 때마다 `this.$store.dispatch('액션 이름')`을 직접 호출하는 대신,<br>
+`mapActions`를 사용하면 액션을 컴포넌트의 메서드처럼 간단히 호출할 수 있다.<br>
 
 ### mapActions 기본 사용법
-컴포넌트에서 methods 옵션에 넣어서 사용하는 것이 일반적이다.
-이렇게 하면 액션을 편리하게 호출할 수 있다.
+컴포넌트에서 methods 옵션에 넣어서 사용하는 것이 일반적이다.<br>
+이렇게 하면 액션을 편리하게 호출할 수 있다.<br>
 
 ```js
 // store.js
