@@ -381,3 +381,64 @@ mutations: {
 
 비동기 작업과 상태 변경을 명확히 분리해 코드 가독성을 높이고,<br>
 상태 관리의 예측 가능성을 확보할 수 있다.<br><br>
+
+## 매퍼 헬퍼(Mapper Helper)
+컴포넌트에서 Vuex의 의 액션을 쉽게 연결할 수 있도록 도와주는 헬퍼 함수이다.
+보통 Vuex에서 액션을 사용할 때마다 `this.$store.dispatch('액션 이름')`을 직접 호출하는 대신,
+`mapActions`를 사용하면 액션을 컴포넌트의 메서드처럼 간단히 호출할 수 있다.
+
+### mapActions 기본 사용법
+컴포넌트에서 methods 옵션에 넣어서 사용하는 것이 일반적이다.
+이렇게 하면 액션을 편리하게 호출할 수 있다.
+
+```js
+// store.js
+import { createStore } from 'vuex';
+
+export default createStore({
+  state: {
+    count: 0,
+  },
+  mutations: {
+    increment(state) {
+      state.count++;
+    },
+  },
+  actions: {
+    incrementAsync({ commit }) {
+      setTimeout(() => {
+        commit('increment');
+      }, 1000);
+    },
+  },
+});
+```
+```js
+<template>
+  <div>
+    <p>Count: {{ $store.state.count }}</p>
+    <button @click="incrementAsync">Increment After 1s</button>
+  </div>
+</template>
+
+<script>
+import { mapActions } from 'vuex';
+
+export default {
+  methods: {
+    // mapActions를 사용하여 actions를 methods처럼 등록
+    ...mapActions(['incrementAsync']),
+  },
+};
+</script>
+```
+
+- `mapActions(['incrementAsync'])`: 이렇게 배열 형태로 액션 이름을 넘기면,<br>`incrementAsync` 액션이 컴포넌트의 메서드처럼 등록된다.
+- 이제 `this.incrementAsync()`로 호출할 수 있고, 템플릿에서는 단순히 @click="incrementAsync"로 사용할 수 있어.
+
+#### mapActions의 장점
+- 코드 간결화: this.$store.dispatch('액션 이름') 대신 짧게 호출할 수 있어.
+- 가독성 향상: 액션을 직접 컴포넌트 메서드처럼 다룰 수 있어 코드가 더 직관적이야.
+- 이름 변경 용이: 객체 형태로 사용하면 액션 이름을 원하는 대로 바꿀 수 있어.
+<br>
+mapActions를 잘 활용하면 Vuex 액션 호출이 더 직관적이고 코드도 깔끔해질 거야.
