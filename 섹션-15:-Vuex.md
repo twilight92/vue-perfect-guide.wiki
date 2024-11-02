@@ -380,9 +380,9 @@ actions: {
 this.$store.dispatch('delayDoubleNumber');
 ```
 
-#### 예제2
+#### 예제 2
 ```js
-
+// store.js
 mutations: {
   setData(state, fetchData) {
     state.product = fetchData;
