@@ -448,8 +448,21 @@ mutations: {
 비동기 작업과 상태 변경을 명확히 분리해 코드 가독성을 높이고,<br>
 상태 관리의 예측 가능성을 확보할 수 있다.<br><br>
 
-## 매퍼 헬퍼(Mapper Helper) - 더 쉽게 코딩할 수 있는 방법
-컴포넌트에서 Vuex의 의 액션을 쉽게 연결할 수 있도록 도와주는 헬퍼 함수이다.
+## 각 속성들을 더 쉽게 사용하는 방법 Helper
+Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
+컴포넌트에서 Vuex의 의 액션을 쉽게 연결할 수 있도록 도와주는 헬퍼 함수이다.<br>
+- state - mapState
+- getters - mapGetters
+- mutations - mapMutations
+- actions - mapActions
+
+#### 헬퍼의 사용법
+![image](https://github.com/user-attachments/assets/1f2ebfc3-8071-42fc-aa53-74cbaa151960)<br>
+[Object Spread Operator](https://joshua1988.github.io/es6-online-book/spread-operator.html)
+
+
+<br><br>
+## mapActions
 보통 Vuex에서 액션을 사용할 때마다 `this.$store.dispatch('액션 이름')`을 직접 호출하는 대신,
 `mapActions`를 사용하면 액션을 컴포넌트의 메서드처럼 간단히 호출할 수 있다.
 
