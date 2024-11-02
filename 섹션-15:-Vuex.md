@@ -473,9 +473,11 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 ![image](https://github.com/user-attachments/assets/460b878f-cb9f-451f-be15-ec29b58641f7)<br>
 ⬇️ mapGetters 사용br>
 ![image](https://github.com/user-attachments/assets/9f52712f-484e-43d4-b281-96b18b52a1b3)<br><br>
-참고) 위 처럼 배열을 사용하면 getters의 이름과 동일해야하는데,<br>
-객체를 사용하면 getters와 이름이 달라도 연동이 가능하다.<br>
+참고) 위 처럼 배열 리터럴을 사용하면 getters의 이름과 동일해야하는데,<br>
+객체 리터럴을 사용하면 getters와 이름이 달라도 연동이 가능하다.<br>
 ![image](https://github.com/user-attachments/assets/006f4c24-7ac0-4927-b085-70eb91e7a1c8)<br>
+![image](https://github.com/user-attachments/assets/acd8db9a-b69e-4e74-ba3c-fdb36c3b0f85)
+
 <br><br>
 
 ## mapMutations
