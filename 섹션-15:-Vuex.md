@@ -298,3 +298,5 @@ const store = createStore({
 });
 ```
 
+## 액션(Actions)으로 비동기 코드 실행하기
+ㅁ
