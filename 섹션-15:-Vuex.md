@@ -403,7 +403,7 @@ methods: {
 }
 ```
 <br><br>
-### 왜 비동기 처리 로직은 actions에 선언해야할까?
+### 왜 비동기 처리 로직은 actions에 선언해야 할까?
 state 값의 변화를 추적하기 어렵기 때문에 mutations 속성에는 동기 처리 로직만 넣어야 한다.<br>
 ![image](https://github.com/user-attachments/assets/dfb25ef4-ffa1-4d60-a29d-e9cda389d3b6)<br>
 
