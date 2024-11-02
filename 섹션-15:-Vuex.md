@@ -359,6 +359,7 @@ Vuex에는 비동기식 코드를 위한 더 나은 개념이 있다.<br>
 그럼에도 액션을 사이에 놓는 건 변형에 실수로 비동기식 코드를 넣는 것을 방지해주기 때문에<br>
 좋은 관행으로 여겨진다.<br><br>
 
+#### 예제 1
 ```js
 // store.js
 state: {
@@ -378,6 +379,30 @@ actions: {
 // App.vue
 this.$store.dispatch('delayDoubleNumber');
 ```
+
+#### 예제2
+```js
+
+mutations: {
+  setData(state, fetchData) {
+    state.product = fetchData;
+  }
+},
+actions: {
+  fetchProductData(context) {
+    return axios.get('https://domain.com/products/1')
+                .then(response => context.commit('setData', response));
+  }
+}
+
+// App.vue
+methods: {
+  getProduct() {
+    this.$store.dispatch('fetchProductData');
+  }
+}
+```
+<br><br>
 
 ### 예시로 보는 뮤테이션과 액션의 차이
 #### 예시 1: 장바구니에 아이템 추가
