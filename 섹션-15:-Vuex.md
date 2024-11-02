@@ -58,7 +58,7 @@ Vuex는 이런 부분을 도와준다.
 - Mutations(변이) - method
   - 상태를 변경하는 유일한 방법이다.<br>직접 `state`를 수정하는 건 권장되지 않고, mutation을 통해서만 상태를 변경할 수 있다.
   - `commit`을 통해 호출하며, 동기적으로 실행된다.<br>여기서 동기적이란 말은 코드가 한 줄 한 줄 순서대로 실행된다는 의미이다.
-- Actions(액션) - 비동기 method
+- Actions(액션) - [비동기](https://joshua1988.github.io/web-development/javascript/promise-for-beginners/) method
   - 비동기 작업을 할 때 사용하는 개념이다. 예를 들어, 서버에서 데이터를 불러올 때 또는 setTimeout을 사용하는 시간이 걸리는데, 이런 작업을 `actions`에 정의한다.
   - 액션은 `dispatch`로 호출하고, 내부에서 mutaion을 사용해서 상태를 변경한다.
 - Gettsers(게터) - computed
