@@ -458,7 +458,8 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 
 #### 헬퍼의 사용법
 ![image](https://github.com/user-attachments/assets/1f2ebfc3-8071-42fc-aa53-74cbaa151960)<br>
-[Object Spread Operator](https://joshua1988.github.io/es6-online-book/spread-operator.html)
+[Object Spread Operator](https://joshua1988.github.io/es6-online-book/spread-operator.html)<br>
+![image](https://github.com/user-attachments/assets/24b6b438-1766-4e66-b960-fd7748469387)<br>
 
 
 <br><br>
