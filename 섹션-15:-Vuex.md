@@ -468,7 +468,9 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 <br>
 
 ## mapGetters
-![image](https://github.com/user-attachments/assets/38c6d717-8f13-4b9b-8377-93d87eb94f45)
+![image](https://github.com/user-attachments/assets/38c6d717-8f13-4b9b-8377-93d87eb94f45)<br>
+![image](https://github.com/user-attachments/assets/c7e28b38-85bd-4070-931f-faffa6713841)<br>
+![image](https://github.com/user-attachments/assets/460b878f-cb9f-451f-be15-ec29b58641f7)
 
 
 
