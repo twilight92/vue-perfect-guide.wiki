@@ -463,6 +463,15 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 
 
 <br><br>
+## mapState
+![image](https://github.com/user-attachments/assets/deab6c07-3729-4292-81e5-5ca532996a4e)
+<br>
+
+## mapGetters
+![image](https://github.com/user-attachments/assets/38c6d717-8f13-4b9b-8377-93d87eb94f45)
+
+
+
 ## mapActions
 보통 Vuex에서 액션을 사용할 때마다 `this.$store.dispatch('액션 이름')`을 직접 호출하는 대신,
 `mapActions`를 사용하면 액션을 컴포넌트의 메서드처럼 간단히 호출할 수 있다.
