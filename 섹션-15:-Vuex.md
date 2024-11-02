@@ -371,7 +371,7 @@ mutaions: {
 },
 actions: {
   delayDoubleNumber(context) {
-    context.commit('doubleNumber');
+    setTimeout(() => context.commit('doubleNumber'), 2000);
   }
 }
 
