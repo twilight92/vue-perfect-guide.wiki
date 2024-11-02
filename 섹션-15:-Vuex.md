@@ -58,7 +58,7 @@ Vuex는 이런 부분을 도와준다.
 - Mutations(변이) - method
   - 상태를 변경하는 유일한 방법이다.<br>직접 `state`를 수정하는 건 권장되지 않고, mutation을 통해서만 상태를 변경할 수 있다.
   - `commit`을 통해 호출하며, 동기적으로 실행된다.<br>여기서 동기적이란 말은 코드가 한 줄 한 줄 순서대로 실행된다는 의미이다.
-- Actions(액션) - 비동기 method
+- Actions(액션) - [비동기](https://joshua1988.github.io/web-development/javascript/javascript-asynchronous-operation/) method
   - 비동기 작업을 할 때 사용하는 개념이다. 시간이 걸리는 작업을 `actions`에 정의한다.
     - 서버에서 데이터를 불러올 때
     - [Promise](https://joshua1988.github.io/web-development/javascript/promise-for-beginners/)
@@ -357,6 +357,26 @@ Vuex에는 비동기식 코드를 위한 더 나은 개념이 있다.<br>
 컴포넌트 내부에서 변형을 직접 커밋하는 것도 종종 문제가 되진 않는다.<br>
 그럼에도 액션을 사이에 놓는 건 변형에 실수로 비동기식 코드를 넣는 것을 방지해주기 때문에<br>
 좋은 관행으로 여겨진다.<br><br>
+
+```js
+// store.js
+state: {
+  num: 10
+},
+mutaions: {
+  doubleNumber(state) {
+    state.num * 2;
+  }
+},
+actions: {
+  delayDoubleNumber(context) {
+    context.commit('doubleNumber');
+  }
+}
+
+// App.vue
+this.$store.dispatch('delayDoubleNumber');
+```
 
 ### 예시로 보는 뮤테이션과 액션의 차이
 #### 예시 1: 장바구니에 아이템 추가
