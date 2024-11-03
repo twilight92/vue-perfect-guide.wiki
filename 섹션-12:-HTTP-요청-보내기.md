@@ -1,3 +1,5 @@
+![image](https://github.com/user-attachments/assets/0482c9b6-7d36-4afd-b5ce-4ae9ea20f789)<br>
+
 ## HTTP 요청을 보내는 방법
 [Axios](https://www.npmjs.com/package/axios)와 `fetch`는 둘 다 내부에서 HTTP 요청을 보낸다.<br>
 즉 페이지를 새로 고침 하지 않고 애플리케이션을 종료하지도 재시작하지도 않는다.<br>
