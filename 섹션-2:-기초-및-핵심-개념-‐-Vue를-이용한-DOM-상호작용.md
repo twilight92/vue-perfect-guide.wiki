@@ -826,4 +826,8 @@ v-bind:속성명 → :속성명<br>
 실제로 서비스를 구현하다 보면 computed로 해결될 수 있는데 굳이 watch로 꺼냈을 때의 문제점은<br>
 코드가 너저분해지고 computed가 이미 캐싱과 같은 내부적인 튜닝이 많이 되어있기 때문에<br>
 watch보다는 computed를 통해서 간단한 값들을 계산하는 것들을 추천한다.<br><br>
-만약 computed로 구현가능한 것이라면 watch가 아니라 computed로 구현하는것이 대게의 경우 옳다.<br>
+만약 computed로 구현가능한 것이라면 watch가 아니라 computed로 구현하는것이 대게의 경우 옳다.<br><br>
+
+
+## 참고) 이벤트 버블링, 이벤트 캡처 그리고 이벤트 위임까지
+https://joshua1988.github.io/web-development/javascript/event-propagation-delegation/
