@@ -476,6 +476,7 @@ app.mount('#app');
 <br>
 
 ## 데이터 바인딩 + 이벤트 바인딩 = 양방향 바인딩(v-model)
+[Form Input Bindings](https://vuejs.org/guide/essentials/forms.html#ad)<br>
 사용자가 입력한 요소에 값을 설정하고 버튼과 같은 로직으로 재설정 하는 경우<br>
 입력을 그냥 수신하는 것이 아니라 저장된 값을 value 프로퍼티에 바인딩해서 입력 요소에 전달하는 패턴<br><br>
 → Vue에서 축약어 제공(v-model)<br>
