@@ -609,6 +609,11 @@ app.mount('#app');
 ```
 <br>
 
+### computed 속성을 이용한 클래스 코드 작성 방법
+![image](https://github.com/user-attachments/assets/f9a65e7e-b7c1-47e5-bdae-8e9acea42ef6)<br>
+![image](https://github.com/user-attachments/assets/b144c35b-3d71-434e-8e1b-2845b7d110fc)<br><br>
+
+
 ## 감시자(Watcher)
 감시자란 의존성 중 하나가 변경될 때 Vue에 실행하도록 지시할 수 있는 함수<br>
 데이터 프로퍼티나 연산 프로퍼티에서 사용한 이름을 감시자 메서드에 이름으로 사용하면<br>
