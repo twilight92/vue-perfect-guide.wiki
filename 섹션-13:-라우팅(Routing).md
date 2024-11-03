@@ -40,7 +40,11 @@ history는 라우팅 히스토리 관리 방법이다.<br>
 이로 인해 지금처럼 라우터에게 내장 브라우저 지원 기능을 사용하라고 지정하면 되는 것이다.<br><br><br>
 
 ## routes 설정
+![image](https://github.com/user-attachments/assets/321d0490-8a89-4a9d-a3c1-ea0428334faf)<br>
+
+페이지의 라우팅 정보(어떤 URL로 이동했을 때 어떤 페이지가 뜰 것인가)<br><br>
 routes 배열에는 JS 객체를 전달해야한다.<br>
+페이지의 개수만큼 객체의 개수가 필요하다.<br>
 모든 객체는 하나의 라우트에 해당하며 라우트에 대한 구성이 있어야 한다.<br>
 
 ### path
@@ -59,6 +63,8 @@ use는 내장 메서드로 Vue 앱에 서드 파티 패키지와 다른 기능�
 router를 전달하면 Vue 앱이 이 router를 인식하게 된다.<br><br><br>
 
 ## `<router-view></router-view>`
+![image](https://github.com/user-attachments/assets/4a9404bd-0d5c-4cce-8858-5961e61354c8)<br>
+
 컴포넌트를 어디에 로드해야하는지 라우터에게 알려줘야한다.<br>
 Vue 라우터에게 렌더링 위치를 알려주는 특수한 컴포넌트가 있다.<br><br>
 이제는 내장형이 된 몇 가지 컴포넌트를 사용한다.<br>
@@ -68,6 +74,8 @@ Vue 라우터에게 렌더링 위치를 알려주는 특수한 컴포넌트가 �
 전역 컴포넌트든 지역 컴포넌트든 컴포넌트를 추가 등록할 필요가 없다.<br><br><br>
 
 ## `<router-link></router-link>`
+![image](https://github.com/user-attachments/assets/4a537a62-2a88-4da3-8616-9f9f2e2e15f2)<br>
+
 라우터 등록 후 앱 내에서 해당 라우트에 접속하도록 할 차례이다.<br><br>
 `<router-link></router-link>`는 Vue 라우터에서 사용할 수 있는 내장 컴포넌트이다.<br>
 HTML 요소의 내장 앵커 태그와 비슷하다고 생각할 수 있으나 좀 더 특별한 앵커 태그이다.<br>
