@@ -41,7 +41,7 @@ history는 라우팅 히스토리 관리 방법이다.<br>
 
 ## mode
 ![image](https://github.com/user-attachments/assets/f1268674-27ab-4503-a7bc-be9cd2eb4933)<br>
-url에 #을 빼고 싶으면 mode에 history를 넣어준다.<br>
+url에 #(해시)을 빼고 싶으면 mode에 'history'를 넣어준다.<br>
 ![image](https://github.com/user-attachments/assets/95503225-7629-461c-a340-4e96e9e3be4e)
 <br><br>
 ## routes 설정
