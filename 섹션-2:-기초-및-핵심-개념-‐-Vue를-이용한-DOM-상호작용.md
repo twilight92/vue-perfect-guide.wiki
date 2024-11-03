@@ -809,8 +809,9 @@ v-bind:속성명 → :속성명<br>
 <br><br>
 
 ## 참고) computed와 watch의 차이
-https://blog.jeongwoo.in/vue-js-watch%EC%99%80-computed-%EC%9D%98-%EC%B0%A8%EC%9D%B4%EC%99%80-%EC%82%AC%EC%9A%A9%EB%B2%95-e2edce37ec34<br>
-[watch 속성과 computed 속성 차이점에 관한 공식 문서 링크](https://vuejs.org/v2/guide/computed.html#ad)<br>
+- https://blog.jeongwoo.in/vue-js-watch%EC%99%80-computed-%EC%9D%98-%EC%B0%A8%EC%9D%B4%EC%99%80-%EC%82%AC%EC%9A%A9%EB%B2%95-e2edce37ec34
+- [watch 속성과 computed 속성 차이점에 관한 공식 문서 링크](https://vuejs.org/v2/guide/computed.html#ad)
+
 공식 문서에 의하면 웬만하면 computed를 쓰는 게 좋고, watch보다는 computed가 대부분의 케이스에 적합하다고 쓰여있다.<br>
 실제로 서비스를 구현하다 보면 computed로 해결될 수 있는데 굳이 watch로 꺼냈을 때의 문제점은<br>
 코드가 너저분해지고 computed가 이미 캐싱과 같은 내부적인 튜닝이 많이 되어있기 때문에<br>
