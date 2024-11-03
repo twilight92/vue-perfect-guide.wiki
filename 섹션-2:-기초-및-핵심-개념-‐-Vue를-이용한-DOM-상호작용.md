@@ -611,7 +611,10 @@ app.mount('#app');
 
 ### computed 속성을 이용한 클래스 코드 작성 방법
 ![image](https://github.com/user-attachments/assets/f9a65e7e-b7c1-47e5-bdae-8e9acea42ef6)<br>
-![image](https://github.com/user-attachments/assets/b144c35b-3d71-434e-8e1b-2845b7d110fc)<br><br>
+![image](https://github.com/user-attachments/assets/b144c35b-3d71-434e-8e1b-2845b7d110fc)<br>
+![image](https://github.com/user-attachments/assets/4fbcbedf-6507-4fde-b99a-3b85ef012a1a)<br>
+![image](https://github.com/user-attachments/assets/666bf4f3-a468-49cf-ac7c-03333fac393d)<br>
+<br>
 
 
 ## 감시자(Watcher)
