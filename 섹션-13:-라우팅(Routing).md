@@ -39,6 +39,11 @@ history는 라우팅 히스토리 관리 방법이다.<br>
 하지만 지난 몇 년 전부터 createWebHistory 함수를 호출하여 라우터에게 사용자가 어디로부터 왔는지에  대한 정보 등을 알려 주는 데에 아무 문제가 없어서 브라우저 내장 메커니즘을 사용하게 되었다.<br>
 이로 인해 지금처럼 라우터에게 내장 브라우저 지원 기능을 사용하라고 지정하면 되는 것이다.<br><br><br>
 
+## mode
+![image](https://github.com/user-attachments/assets/f1268674-27ab-4503-a7bc-be9cd2eb4933)<br>
+url에 #을 빼고 싶으면 mode에 history를 넣어준다.<br>
+![image](https://github.com/user-attachments/assets/95503225-7629-461c-a340-4e96e9e3be4e)
+<br><br>
 ## routes 설정
 ![image](https://github.com/user-attachments/assets/321d0490-8a89-4a9d-a3c1-ea0428334faf)<br>
 
