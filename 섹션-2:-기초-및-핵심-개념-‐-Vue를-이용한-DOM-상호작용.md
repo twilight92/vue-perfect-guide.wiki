@@ -610,7 +610,6 @@ app.mount('#app');
 <br>
 
 ## 감시자(Watcher)
-[watch 속성과 computed 속성 차이점에 관한 공식 문서 링크](https://vuejs.org/v2/guide/computed.html#ad)<br>
 감시자란 의존성 중 하나가 변경될 때 Vue에 실행하도록 지시할 수 있는 함수<br>
 데이터 프로퍼티나 연산 프로퍼티에서 사용한 이름을 감시자 메서드에 이름으로 사용하면<br>
 프로퍼티에 있는 이름이 변경될 때마다 감시자 메서드가 Vue에 의해 자동으로 실행<br>
@@ -811,4 +810,9 @@ v-bind:속성명 → :속성명<br>
 
 ## 참고) computed와 watch의 차이
 https://blog.jeongwoo.in/vue-js-watch%EC%99%80-computed-%EC%9D%98-%EC%B0%A8%EC%9D%B4%EC%99%80-%EC%82%AC%EC%9A%A9%EB%B2%95-e2edce37ec34<br>
-만약 computed로 구현가능한 것이라면 watch가 아니라 computed로 구현하는것이 대게의 경우 옳다.
+[watch 속성과 computed 속성 차이점에 관한 공식 문서 링크](https://vuejs.org/v2/guide/computed.html#ad)<br>
+공식 문서에 의하면 웬만하면 computed를 쓰는 게 좋고, watch보다는 computed가 대부분의 케이스에 적합하다고 쓰여있다.<br>
+실제로 서비스를 구현하다 보면 computed로 해결될 수 있는데 굳이 watch로 꺼냈을 때의 문제점은<br>
+코드가 너저분해지고 computed가 이미 캐싱과 같은 내부적인 튜닝이 많이 되어있기 때문에<br>
+watch보다는 computed를 통해서 간단한 값들을 계산하는 것들을 추천한다.<br><br>
+만약 computed로 구현가능한 것이라면 watch가 아니라 computed로 구현하는것이 대게의 경우 옳다.<br>
