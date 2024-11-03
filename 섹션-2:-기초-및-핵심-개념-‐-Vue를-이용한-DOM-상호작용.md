@@ -610,6 +610,7 @@ app.mount('#app');
 <br>
 
 ## 감시자(Watcher)
+[watch 속성과 computed 속성 차이점에 관한 공식 문서 링크](https://vuejs.org/v2/guide/computed.html#ad)<br>
 감시자란 의존성 중 하나가 변경될 때 Vue에 실행하도록 지시할 수 있는 함수<br>
 데이터 프로퍼티나 연산 프로퍼티에서 사용한 이름을 감시자 메서드에 이름으로 사용하면<br>
 프로퍼티에 있는 이름이 변경될 때마다 감시자 메서드가 Vue에 의해 자동으로 실행<br>
