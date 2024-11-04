@@ -68,10 +68,12 @@ Vuex는 이런 부분을 도와준다.
 - Gettsers(게터) - computed
   - Vuex의 상태를 쉽게 조회할 수 있게 해주는 함수들이다. 데이터를 특정 형식으로 가공해주는 역할도 해서,<br>컴포넌트에서 상태를 가져다 쓸 때 유용하다.
 
+<br><br>
 ## Vuex 흐름 정리
-컴포넌트에서 Actions을 `dispatch`하고, Actions는 Mutation을 commit해서 상태를 업데이트 한다. 업데이트된 상태는 필요할 때 getters로 조회할 수 있다.
+컴포넌트에서 Actions을 `dispatch`하고, Actions는 Mutation을 `commit`해서 상태를 업데이트 한다.<br>
+업데이트된 상태는 필요할 때 getters로 조회할 수 있다.
 
-
+<br><br>
 ## 저장소 생성(createStore) 및 사용
 Vuex 저장소는 앱당 하나가 있어야 한다.<br>
 createStore 함수를 불러온다.<br>
