@@ -483,7 +483,8 @@ Store에 있는 아래 4가지 속성들을 간편하게 코딩하는 방법<br>
 배열을 인수로 받는 곳에 연산 프로퍼티로 받아와야 하는 게터의 이름을 넣는데<br>
 때에 따라 여러 개의 게터가 될 수도 있다.<br>
 특히 컴포넌트에서 게터를 여러 개 사용할 경우 저장소를 불필요하게 파고들 필요 없이(`this.$store.getters.finalCounter`)<br>
-코드를 효율적으로 작성할 수 있다.<br>
+코드를 효율적으로 작성할 수 있다.<br><br>
+
 ```js
 export default {
   computed: {
@@ -506,7 +507,11 @@ export default {
 ### mapActions 기본 사용법
 컴포넌트에서 methods 옵션에 넣어서 사용하는 것이 일반적이다.<br>
 이렇게 하면 액션을 편리하게 호출할 수 있다.<br><br>
-mapGetters처럼 computed가 아닌 methods 내부에서 호출한다.<br>
+mapGetters처럼 computed가 아닌 methods 내부에서 호출한다.<br><br>
+
+![image](https://github.com/user-attachments/assets/a43fb856-dfbd-4dea-84f0-71a7e64abd4c)<br>
+이를 통해 메서드를 자체적으로 만드는 시간을 절약할 수 있다.<br>
+
 
 ```js
 // store.js
