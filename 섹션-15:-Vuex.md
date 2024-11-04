@@ -506,7 +506,7 @@ export default {
 ### mapActions 기본 사용법
 컴포넌트에서 methods 옵션에 넣어서 사용하는 것이 일반적이다.<br>
 이렇게 하면 액션을 편리하게 호출할 수 있다.<br><br>
-computed가 아닌 methods 내부에서 호출한다.<br>
+mapGetters처럼 computed가 아닌 methods 내부에서 호출한다.<br>
 
 ```js
 // store.js
